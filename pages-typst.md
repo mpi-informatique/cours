@@ -39,3 +39,4 @@
   - [Exercices de déduction naturelle](https://mpi-informatique.github.io/deduction-naturelle/)
 - Algorithmique
   - cours-decidabilite
+  - cours-complexite
