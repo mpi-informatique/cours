@@ -396,6 +396,10 @@
     "titre": "TD – Grammaires"
   },
   {
+    "id": "td-deduction-naturelle",
+    "titre": "TD – Déduction naturelle"
+  },
+  {
     "id": "td-langage",
     "titre": "TD – Langages réguliers"
   },
@@ -550,5 +554,65 @@
   {
     "id": "ens-oral-mp-evaluation-acceleree-automates",
     "titre": "Évaluation accélérée d'automates"
+  },
+  {
+    "id": "urne-tirages-conditionnels",
+    "titre": "Choix d'une urne et tirages successifs"
+  },
+  {
+    "id": "composition-uniformement-continue",
+    "titre": "Composition avec une fonction uniformément continue"
+  },
+  {
+    "id": "taux-accroissement-uniforme",
+    "titre": "Convergence uniforme des taux d'accroissement"
+  },
+  {
+    "id": "convergence-uniforme-suite-points",
+    "titre": "Convergence uniforme le long d'une suite de points"
+  },
+  {
+    "id": "approximation-exponentielle-inverse",
+    "titre": "Convergence uniforme vers l'exponentielle décroissante"
+  },
+  {
+    "id": "cycles-permutation-aleatoire",
+    "titre": "Cycles d'une permutation aléatoire"
+  },
+  {
+    "id": "integrale-logarithme-serie",
+    "titre": "Intégration terme à terme d'un logarithme"
+  },
+  {
+    "id": "integrale-bose-einstein-serie",
+    "titre": "Intégration terme à terme et comportement asymptotique"
+  },
+  {
+    "id": "collectionneur-coupons",
+    "titre": "Le problème du collectionneur de coupons"
+  },
+  {
+    "id": "limite-integrale-exponentielle",
+    "titre": "Limite d'une intégrale par convergence dominée"
+  },
+  {
+    "id": "limite-uniforme-fonctions-bornees",
+    "titre": "Limite uniforme de fonctions bornées"
+  },
+  {
+    "id": "limite-uniforme-polynomes",
+    "titre": "Limite uniforme de fonctions polynomiales sur R"
+  },
+  {
+    "id": "produit-suites-uniformes-bornees",
+    "titre": "Produit de deux suites uniformément convergentes"
+  },
+  {
+    "id": "suite-fonctions-decroissantes-nulle",
+    "titre": "Suite de fonctions décroissantes tendant vers zéro"
+  },
+  {
+    "id": "bosse-support-retrecissant",
+    "titre": "Une bosse sur un support qui rétrécit"
   }
 ]

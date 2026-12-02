@@ -35,6 +35,7 @@
   - cours-logique-propositionnelle
   - td-logique-propositionnelle
   - cours-deduction-naturelle
+  - td-deduction-naturelle
   - cours-logique-premier-ordre
   - [Exercices de déduction naturelle](https://mpi-informatique.github.io/deduction-naturelle/)
 - Algorithmique
