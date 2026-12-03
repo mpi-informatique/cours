@@ -6,7 +6,7 @@ import styles from './styles.module.css';
 interface Props {
   id: string;
   title: string;
-  variant?: 'enonce' | 'corrige' | 'presentation';
+  variant?: 'enonce' | 'corrige' | 'presentation' | 'competences';
   correction?: boolean;
 }
 
