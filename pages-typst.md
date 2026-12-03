@@ -33,7 +33,7 @@
   - [Exercices interactifs sur les automates](https://mpi-informatique.github.io/automates)
 - Logique
   - cours-logique-propositionnelle
-  - td-logique-propositionnelle
+  - td-logique-propositionnelle: cor
   - cours-deduction-naturelle
   - td-deduction-naturelle
   - cours-logique-premier-ordre
