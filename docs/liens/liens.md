@@ -10,6 +10,7 @@
     - [Programmer pour démontrer, Leroy](https://www.college-de-france.fr/fr/agenda/cours/programmer-demontrer-la-correspondance-de-curry-howard-aujourd-hui)
     - [Software Foundations in Coq, Clarkson](https://www.youtube.com/playlist?list=PLre5AT9JnKShFK9l9HYzkZugkJSsXioFs)
 - Programmation
+    - [Structures de données persistantes, Leroy](https://www.college-de-france.fr/fr/agenda/cours/structures-de-donnees-persistantes)
     - [Equivalences de programmes, Leroy](https://www.college-de-france.fr/fr/agenda/cours/equivalences-de-programmes)
     - [OCaml Programming: Correct + Efficient + Beautiful, Clarkson](https://cs3110.github.io/textbook/)
     - [Sémantiques mécanisées, Leroy](https://www.college-de-france.fr/fr/agenda/cours/semantiques-mecanisees-quand-la-machine-raisonne-sur-ses-langages)
