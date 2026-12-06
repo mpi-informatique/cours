@@ -83,12 +83,6 @@ Les écrits sont communs avec la banque Mines-Ponts ; les admissibles aux deux c
 En parallèle des concours écrits, plusieurs voies sur dossier permettent d'intégrer une formation en informatique après MPI :
 
 - **Normalien étudiant (ENS)** : les quatre ENS ([Ulm](https://www.ens.psl.eu/), [Lyon](https://www.ens-lyon.fr/formation/admission/procedures-dadmission), [Paris-Saclay](https://ens-paris-saclay.fr/admission), [Rennes](https://www.ens-rennes.fr/)) recrutent sur dossier et entretien. Le cursus et le diplôme sont identiques à ceux des normaliens élèves (sans traitement ni engagement décennal).
-- [**Réseau INSA**](https://www.groupe-insa.fr/) : admission sur dossier en 3e année (notamment le département Informatique de l'[INSA Lyon](https://www.insa-lyon.fr/fr/formations-insa-lyon/formation-ingenieur/diplome-dingenieur-specialite-informatique)).
+- [**Réseau INSA**](https://www.groupe-insa.fr/) : admission sur dossier en 3e année (notamment le département Informatique de l'[INSA Lyon](https://www.insa-lyon.fr/fr/formations-insa-lyon/formation-ingenieur/diplome-dingenieur-specialite-informatique)). [Les notes de CCINP sont prises en compte](https://www.groupe-insa.fr/preparer/comment-candidater/les-procedures/integrer-le-groupe-insa-en-3e-annee/2-annees-de-cpge-hors-prepa-ats).
 - [**Universités de Technologie (UTC, UTT, UTBM)**](https://www.utc.fr/) : admission sur dossier, parcours modulaires à la carte en génie informatique.
 - **L3 et magistères d'informatique à l'université** : poursuite vers la recherche ou des masters (par exemple le [MPRI](https://www.universite-paris-saclay.fr/formation/master/informatique/m2-master-parisien-de-recherche-en-informatique-mpri) à Paris, ou les magistères d'informatique de Paris-Saclay, Rennes, Lyon, etc.).
-
-## Ressources utiles
-
-- [Statistiques officielles du SCEI](https://www.scei-concours.fr/statistiques.php) (places, inscrits, rang du dernier appelé par école et par filière)
-- [Guide des débouchés MP2I / MPI](https://prepas-mp2i.fr/)
-- [Page Concours](/concours) (calendrier, coefficients, rapports de jury et notices officielles)
