@@ -124,6 +124,12 @@ const config: Config = {
           position: "left",
           label: "Concours",
         },
+        {
+          type: "doc",
+          docId: "ecoles/ecoles",
+          position: "left",
+          label: "Écoles",
+        },
         // {
         //   type: "doc",
         //   docId: "programmation/rappels_programmation",
