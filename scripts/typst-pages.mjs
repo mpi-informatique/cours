@@ -84,19 +84,27 @@ export async function loadCatalogue(siteRoot = root) {
   return [...new Map([...saved, ...validateCatalogue(catalogue)].map(entry => [entry.id, entry])).values()];
 }
 
+function titreTp(titre, n) {
+  const base = titre.replace(/^TP(?:\s+\d+)?(?:\s*[–—:-]\s*|\s+|$)/i, '').trim();
+  return base ? `TP ${n} – ${base}` : `TP ${n}`;
+}
+
 export function generatePages(siteRoot = root, catalogue = JSON.parse(readFileSync(join(siteRoot, 'typst-catalogue.json'), 'utf8'))) {
   const categories = parsePages(readFileSync(join(siteRoot, 'pages-typst.md'), 'utf8'));
   const titles = new Map(validateCatalogue(catalogue).map(entry => [entry.id, entry.titre]));
-  function resolveTitles(items) {
+  function resolveTitles(items, tp = null) {
     for (const item of items) {
-      if (item.children) resolveTitles(item.children);
-      else if (!item.docId && !item.href) {
-        if (!titles.has(item.id)) throw new Error(`Document absent du catalogue Typst : ${item.id}`);
-        item.title ??= titles.get(item.id);
+      if (item.children) resolveTitles(item.children, tp);
+      else if (!item.href) {
+        if (!item.docId) {
+          if (!titles.has(item.id)) throw new Error(`Document absent du catalogue Typst : ${item.id}`);
+          item.title ??= titles.get(item.id);
+        }
+        if (tp) item.title = titreTp(item.title, ++tp.n);
       }
     }
   }
-  resolveTitles(categories);
+  for (const category of categories) resolveTitles(category.children, category.id === 'tp' ? { n: 0 } : null);
   const output = join(siteRoot, 'docs/typst');
   rmSync(output, { recursive: true, force: true });
   mkdirSync(output, { recursive: true });

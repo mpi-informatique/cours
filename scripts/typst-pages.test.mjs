@@ -27,7 +27,7 @@ test('Un catalogue distant en retard conserve les nouvelles pages versionnées e
     ]);
     generatePages(root, loaded);
     const cyk = readFileSync(join(root, 'docs/typst/tp/tp-cyk.mdx'), 'utf8');
-    assert.match(cyk, /title: "TP CYK"/);
+    assert.match(cyk, /title: "TP 2 – CYK"/);
     assert.match(cyk, /correction=\{false\}/);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -174,6 +174,27 @@ test('La rubrique DS publie les langages unaires avec leur corrigé', () => {
   });
   const catalogue = JSON.parse(readFileSync(new URL('../typst-catalogue.json', import.meta.url), 'utf8'));
   assert.equal(catalogue.find(item => item.id === 'langages-unaires')?.titre, 'Langages unaires');
+});
+
+test('La rubrique TP numérote automatiquement les TP dans cours/ sans modifier les autres rubriques', () => {
+  const root = mkdtempSync(join(tmpdir(), 'mpi-typst-tp-'));
+  try {
+    writeFileSync(join(root, 'pages-typst.md'), '- TP\n  - tp-automates: cor\n  - tp-minimisation\n  - [Lien utile](https://example.com)\n  - tp-cyk\n- Langages\n  - cours-langages\n');
+    generatePages(root, [
+      { id: 'tp-automates', titre: 'TP – Automates' },
+      { id: 'tp-minimisation', titre: "Minimisation d'un automate" },
+      { id: 'tp-cyk', titre: 'TP – Algorithme CYK' },
+      { id: 'cours-langages', titre: 'Langages réguliers' },
+    ]);
+    assert.match(readFileSync(join(root, 'docs/typst/tp/tp-automates.mdx'), 'utf8'), /title: "TP 1 – Automates"/);
+    assert.match(readFileSync(join(root, 'docs/typst/tp/tp-minimisation.mdx'), 'utf8'), /title: "TP 2 – Minimisation d'un automate"/);
+    assert.match(readFileSync(join(root, 'docs/typst/tp/tp-cyk.mdx'), 'utf8'), /title: "TP 3 – Algorithme CYK"/);
+    assert.match(readFileSync(join(root, 'docs/typst/langages/cours-langages.mdx'), 'utf8'), /title: "Langages réguliers"/);
+    const navigation = JSON.parse(readFileSync(join(root, 'docs/typst/navigation.json'), 'utf8'));
+    assert.deepEqual(navigation.sidebars.tp[2], { type: 'link', label: 'Lien utile', href: 'https://example.com' });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('La rubrique TP publie la déduction naturelle et l’inférence de type avec leurs corrigés', () => {
