@@ -19,6 +19,64 @@ Les nombres de places indiqués sont des **ordres de grandeur** issus des sessio
 | [**ENS Rennes**](https://www.ens-rennes.fr/departement-informatique) | Bruz (Rennes) | ~7 | Département dédié à l'informatique (méthodes formelles, sécurité, algorithmique, IA), adossé à l'IRISA et Inria Rennes. 4 ans rémunérés. |
 | [**École Polytechnique (X)**](https://www.polytechnique.edu/) | Palaiseau | ~22–24 | Généraliste d'excellence avec majeures en informatique, IA, cybersécurité et mathématiques appliquées ; 4e année de spécialisation en France ou à l'étranger. |
 
+<details>
+<summary>Détail des programmes et spécialités informatique (X-ENS)</summary>
+
+<details>
+<summary>École Polytechnique (X) — exemples de cours de 2e année</summary>
+
+Extrait du [catalogue de 2e année du cycle ingénieur polytechnicien](https://programmes.polytechnique.edu/cycle-ingenieur-polytechnicien/details-du-programme/deuxieme-annee-du-cycle-ingenieur) (suivi en 3e année d'un Programme d'Approfondissement : informatique, IA, cybersécurité, systèmes embarqués, etc.) :
+
+- **Les bases de la programmation et de l'algorithmique** (*Jean-Christophe Filliâtre*) : structures de données (graphes, listes, piles, files, arbres), algorithmique et bases de théorie de la complexité.
+- **Fondements de l'informatique : logique, modèles, calculs** (*Olivier Bournez*) : fondements de l'informatique comme science, modèles de calcul, calculabilité et logique (Turing, Church, Gödel).
+- **Conception et analyse d'algorithmes** (*Benjamin Doerr*) : algorithmique moderne, conception, preuves de correction/complexité et réductions entre problèmes.
+- **Algorithmes pour l'analyse de données en C++** (*Steve Oudot*) : techniques standard d'analyse de données et d'apprentissage automatique implémentées à bas niveau en C/C++ pour l'efficacité mémoire et calcul.
+- **Informatique graphique 3D** (*Marie-Paule Cani*) : informatique graphique interactive, modélisation géométrique, rendu projectif et bases de l'animation 3D.
+
+</details>
+
+<details>
+<summary>ENS – PSL (Ulm) — Département d'informatique (DI ENS)</summary>
+
+- **L3 (1re année)** : algorithmique et structures de données, langages de programmation et sémantique, systèmes d'exploitation et architecture, logique et calculabilité, compilation, projets et stage de recherche.
+- **M1 (2e année)** : cours avancés en complexité, cryptographie, vérification et assistants de preuve, systèmes distribués, apprentissage automatique, vision, informatique quantique ; stage de recherche long (souvent à l'étranger).
+- **M2 (3e année)** : orientation fréquente vers le [MPRI](https://mpri.master.univ-paris-diderot.fr/) (informatique fondamentale), le MVA (vision/IA) ou d'autres masters recherche, suivie d'une 4e année (thèse, agrégation d'informatique ou double diplôme).
+- [Catalogue des enseignements du DI ENS](https://www.di.ens.fr/fr/enseignement/)
+
+</details>
+
+<details>
+<summary>ENS de Lyon — Département d'informatique</summary>
+
+- **L3** : algorithmique, calculabilité et complexité, architecture des ordinateurs, systèmes et réseaux, programmation fonctionnelle et impérative, compilation, logique, théorie des langages ; stage de recherche.
+- **M1** : informatique fondamentale (automates, lambda-calcul, vérification, graphes), parallélisme et calcul haute performance, réseaux, sécurité, apprentissage statistique ; stage de recherche de 3–5 mois.
+- **M2** : Master Informatique de l'ENS de Lyon (parcours recherche très large : fondements, systèmes, sécurité, IA, calcul scientifique), préparation à l'agrégation d'informatique.
+- [Formation du département d'informatique](https://informatique.ens-lyon.fr/)
+
+</details>
+
+<details>
+<summary>ENS Paris-Saclay — DER Informatique</summary>
+
+- **L3** : algorithmique et complexité, logique mathématique, langages et automates, programmation et sémantique, architecture et systèmes, initiation à la recherche (adossée au LMF).
+- **M1** : parcours commun avec le MPRI (complexité avancée, automates d'arbres, lambda-calcul et sémantique, vérification / model checking, assistants de preuve, algorithmique distribuée, IA/ML) et stage de recherche.
+- **M2** : MPRI, MVA ou masters spécialisés de l'Université Paris-Saclay ; 4e année dédiée à la recherche, à l'agrégation ou à une ouverture disciplinaire.
+- [Programme du DER Informatique](https://ens-paris-saclay.fr/departement-informatique)
+
+</details>
+
+<details>
+<summary>ENS Rennes — Département informatique</summary>
+
+- **L3** : socle fondamental en algorithmique, complexité, logique, langages formels, systèmes, réseaux, compilation et projets de recherche (liens forts avec l'IRISA et Inria Rennes).
+- **M1 & M2 (parcours SIF — Sciences Informatiques Fondamentales)** : méthodes formelles et vérification, sécurité et cryptographie, algorithmique, systèmes distribués, IA et données, calcul parallèle.
+- **Stages et 4e année** : stages de recherche dès la L3 et en M1 (souvent à l'international), préparation à l'agrégation d'informatique ou poursuite en doctorat.
+- [Programme du département informatique](https://www.ens-rennes.fr/departement-informatique)
+
+</details>
+
+</details>
+
 ## Concours Mines-Ponts (CCMP)
 
 | École | Ville | Places MPI | Particularités et spécialités |
@@ -33,6 +91,55 @@ Les nombres de places indiqués sont des **ordres de grandeur** issus des sessio
 | [**Mines Paris – PSL**](https://www.minesparis.psl.eu/) | Paris | ~5 | Généraliste d'excellence avec options mathématiques appliquées, IA, data science et informatique. |
 | [**École des Ponts ParisTech**](https://ecoledesponts.fr/) | Champs-sur-Marne | ~5 | Généraliste d'excellence avec parcours mathématiques appliquées, informatique, vision par ordinateur et IA. |
 
+<details>
+<summary>Détail des programmes et spécialités informatique (Mines-Ponts)</summary>
+
+<details>
+<summary>Télécom Paris — Filières de 2e et 3e année</summary>
+
+Après une 1re année de socle scientifique et numérique, les élèves choisissent **deux filières** en 2e année (et une option ou un M2 IP Paris en 3e année) :
+
+- **SD (Science des Données)** : apprentissage statistique, *machine learning* avancé, *big data* et bases de données massives.
+- **SLR (Systèmes et Logiciels Répartis)** : programmation concurrente et distribuée, cloud, architectures logicielles et microservices.
+- **SR2I (Sécurité des Réseaux et Infrastructures Informatiques)** : cybersécurité, sécurité système, cryptographie appliquée, pentest.
+- **MITRO (Mathématiques, Informatique Théorique et Recherche Opérationnelle)** : algorithmique avancée, complexité, optimisation et logique.
+- **IGR (3D & Systèmes Interactifs)** : informatique graphique 3D, vision, réalité virtuelle, interactions homme-machine.
+- **RES / RIO (Réseaux / Réseaux Mobiles & IoT)** et **SE (Systèmes Embarqués)**.
+- [Programme du cycle ingénieur](https://www.telecom-paris.fr/fr/ingenieur/programme)
+
+</details>
+
+<details>
+<summary>IMT Atlantique — Approfondissements numérique</summary>
+
+- **1re et 2e année** : tronc commun scientifique et numérique, puis choix d'unités d'enseignement en informatique, génie logiciel, réseaux, systèmes distribués, science des données et sécurité.
+- **3e année (thématiques d'approfondissement)** : génie logiciel et architectures cloud, cybersécurité des systèmes numériques, intelligence artificielle et data science, systèmes embarqués et IoT, réseaux télécoms.
+- [Formation ingénieur généraliste](https://www.imt-atlantique.fr/fr/formation/ingenieur-generaliste)
+
+</details>
+
+<details>
+<summary>ENSAE Paris — Data science & apprentissage</summary>
+
+- **1re et 2e année** : probabilités, statistique mathématique, algorithmique et programmation Python/C++, bases de données, *machine learning* et économétrie.
+- **3e année (voies de spécialisation)** : *Data Science, Statistique et Apprentissage* (deep learning, NLP, théorie de l'apprentissage), *Data Science & Sciences Sociales*, *Finance Quantitative*, *Actuariat*.
+- [Cursus ingénieur ENSAE](https://www.ensae.fr/formations/cycle-ingenieur)
+
+</details>
+
+<details>
+<summary>ENSTA, Mines Nancy, Mines Saint-Étienne, ISAE-SUPAERO, Mines Paris, Ponts</summary>
+
+- **ENSTA** : majeure *Ingénierie des Systèmes Numériques* (systèmes embarqués, cybersécurité, robotique autonome, IA, vérification formelle) et accès aux M2 IP Paris (dont MVA).
+- **Mines Nancy** : département *Informatique* (cybersécurité, intelligence artificielle, ingénierie logicielle, calcul scientifique et optimisation).
+- **Mines Saint-Étienne (ICM)** : majeures *Informatique*, *Science des Données* et *IA*.
+- **ISAE-SUPAERO** : filières *Systèmes Embarqués*, *Informatique et Systèmes Autonomes*, *Science des Données et IA* pour l'aérospatial.
+- **Mines Paris – PSL** & **Ponts ParisTech** : options et M2 en mathématiques appliquées, *machine learning*, vision par ordinateur (IMAGINE aux Ponts), optimisation et informatique.
+
+</details>
+
+</details>
+
 ## Concours Centrale-Supélec (CCS)
 
 | École | Ville | Places MPI | Particularités et spécialités |
@@ -43,6 +150,33 @@ Les nombres de places indiqués sont des **ordres de grandeur** issus des sessio
 | [**Centrale Lille**](https://centralelille.fr/) | Villeneuve-d'Ascq | ~10 | Généraliste avec parcours informatique, data science et systèmes numériques. |
 | [**Centrale Méditerranée**](https://www.centrale-mediterranee.fr/) | Marseille | ~10 | Généraliste proposant des filières informatique, IA et sciences des données. |
 | [**Centrale Nantes**](https://www.ec-nantes.fr/) | Nantes | ~5 | Généraliste avec options informatique, robotique, calcul scientifique et IA. |
+
+<details>
+<summary>Détail des programmes et spécialités informatique (Centrale-Supélec)</summary>
+
+<details>
+<summary>CentraleSupélec — Dominantes et mentions informatique</summary>
+
+- **1re et 2e année** : tronc commun scientifique + électifs en algorithmique, C++, systèmes et réseaux, bases de données, calcul haute performance (HPC), *machine learning*, *deep learning*, génie logiciel et théorie de l'information.
+- **3e année (Mentions informatique)** :
+  - *Intelligence Artificielle (IA)* : apprentissage profond, vision, traitement des données massives, systèmes autonomes.
+  - *Science du Logiciel (SDL)* : modélisation, vérification, qualité et développement de logiciels critiques/performants.
+  - *Architecture des Systèmes d'Information (ASI)* : cloud, intégration et sécurisation de grands systèmes.
+  - *Cybersécurité* (notamment sur le campus de Rennes) et *Systèmes Embarqués*.
+- [Cursus ingénieur CentraleSupélec](https://www.centralesupelec.fr/fr/cursus-ingenieur-centralesupelec)
+
+</details>
+
+<details>
+<summary>Centrale Lyon, Lille, Méditerranée, Nantes & ENSEA</summary>
+
+- **Centrale Lyon** : tronc commun informatique (algorithmique, POO, complexité) puis **Option Informatique** en 3e année (Big Data, LLMs et IA, *machine learning*, vision par ordinateur, IoT, systèmes répartis) adossée au LIRIS.
+- **Centrale Lille / Méditerranée / Nantes** : options de 3e année en informatique, science des données, IA, génie logiciel et robotique/calcul scientifique.
+- **ENSEA** : spécialité de 3e année **Informatique et Systèmes (IS)** couvrant la conception logicielle avancée, l'algorithmique sur architectures parallèles, les systèmes d'exploitation, l'architecture matérielle (FPGA, SoC) et les systèmes embarqués.
+
+</details>
+
+</details>
 
 ## Concours Mines-Télécom (CMT)
 
@@ -61,6 +195,54 @@ Les écrits sont communs avec la banque Mines-Ponts ; les admissibles aux deux c
 | [**ENSG – Géodata Paris**](https://www.ensg.eu/) | Champs-sur-Marne | ~6 | Géomatique, informatique géographique, imagerie spatiale et télédétection (4 places civiles + 2 fonctionnaires IGN). |
 | [**Mines Saint-Étienne – ISMIN**](https://www.mines-stetienne.fr/formation/ismin/) | Gardanne | ~5 | Microélectronique et informatique : systèmes embarqués, sécurité matérielle, IoT et IA embarquée. |
 
+<details>
+<summary>Détail des programmes et spécialités informatique (Mines-Télécom)</summary>
+
+<details>
+<summary>Télécom Nancy — 5 approfondissements 100 % informatique</summary>
+
+- **Socle (1A–2A)** : algorithmique avancée, programmation objet/web, bases de données, compilation, systèmes d'exploitation, réseaux, logique, DevOps.
+- **Approfondissements (2A–3A)** :
+  - *Intelligence Artificielle et Masses de Données (IAMD)*
+  - *Ingénierie du Logiciel (IL)*
+  - *Internet Systems and Security (ISS)* — cybersécurité et systèmes connectés
+  - *Systèmes et Logiciels Embarqués (SLE)*
+  - *Systèmes d'Information d'Entreprise (SIE)*
+- [Programme Télécom Nancy](https://telecomnancy.univ-lorraine.fr/formations/)
+
+</details>
+
+<details>
+<summary>Télécom SudParis — Voies d'approfondissement</summary>
+
+- **Tronc commun** : algorithmique, systèmes, programmation réseau (sockets, TCP/IP), bases de données, sécurité, architectures logicielles.
+- **Voies de 3e année (plus de 15 options)** : *Sécurité des Systèmes et des Réseaux (SSR, labellisée SecNumEdu)*, *Intelligence Artificielle*, *Data Science*, *Cloud Computing*, *Systèmes Embarqués*, *Architectures réseaux et IoT*, *Jeux vidéo et interactions numériques*.
+- [Formation Télécom SudParis](https://www.telecom-sudparis.eu/formation/ingenieur-generaliste/)
+
+</details>
+
+<details>
+<summary>ENSIIE — Informatique et mathématiques appliquées</summary>
+
+- **Cours phares** : programmation fonctionnelle avancée, compilation, langages formels et vérification de logiciels, programmation concurrente, architecture matérielle, sécurité réseau, recherche opérationnelle, informatique quantique.
+- **Parcours de spécialisation** : *Génie logiciel et sécurité*, *Systèmes sûrs*, *Recherche opérationnelle et optimisation*, *Imagerie, jeux vidéo et réalité virtuelle*, *IA et data*, *Finance*.
+- [Programme ENSIIE](https://www.ensiie.fr/formations/)
+
+</details>
+
+<details>
+<summary>EURECOM, ENSSAT, Télécom Physique Strasbourg, Télécom Saint-Étienne, ISMIN</summary>
+
+- **EURECOM (100 % anglais)** : tronc commun systèmes/C/C++/réseaux/ML, puis *tracks* en *Digital Security* (SecNumEdu, *forensics*, crypto avancée), *Data Science*, *Intelligent Communication Systems (5G/6G)*, *IoT* et *Embedded Systems*.
+- **ENSSAT** : spécialité *Informatique* (IA, multimédia, cybersécurité, génie logiciel, systèmes distribués) et *Systèmes Numériques*.
+- **Télécom Physique Strasbourg** : filière *Informatique et Réseaux (IR)* (réseaux, cybersécurité, cloud, IA, systèmes embarqués) et *TIS* (numérique pour la santé).
+- **Télécom Saint-Étienne** : parcours *Data Engineering & IA*, *Systèmes & Réseaux*, *Imagerie & Vision*.
+- **ISMIN** : double compétence microélectronique et informatique (systèmes embarqués, cybersécurité matérielle, IA embarquée).
+
+</details>
+
+</details>
+
 ## Concours Commun INP (CCINP)
 
 | École | Ville | Places MPI | Particularités et spécialités |
@@ -72,6 +254,44 @@ Les écrits sont communs avec la banque Mines-Ponts ; les admissibles aux deux c
 | [**Clermont Auvergne INP – ISIMA**](https://www.isima.fr/) | Aubière (Clermont-Ferrand) | ~16 | 100 % informatique et modélisation : génie logiciel, réseaux et sécurité, systèmes embarqués, IA/data, calcul scientifique. |
 | [**ENSICAEN**](https://www.ensicaen.fr/) | Caen | ~5 (Info) | Filière Informatique reconnue en monétique, cybersécurité, imagerie, IA et génie logiciel. |
 
+<details>
+<summary>Détail des programmes et spécialités informatique (CCINP)</summary>
+
+<details>
+<summary>Grenoble INP – Ensimag — Filières de 2e et 3e année</summary>
+
+Après une 1re année intensive (algorithmique, C, architecture, systèmes, compilation, probabilités, analyse numérique), choix d'une filière dès la 2e année :
+
+- **ISI (Ingénierie des Systèmes d'Information)** : génie logiciel, bases de données, architectures web/cloud, sécurité.
+- **ISL (Informatique, Systèmes et Logiciels)** : systèmes d'exploitation, temps réel, embarqué, compilation, cybersécurité système.
+- **MMIS (Modélisation Mathématique, Image, Simulation)** : synthèse d'images 3D, vision, calcul scientifique, géométrie algorithmique.
+- **IF (Ingénierie pour la Finance)** : mathématiques financières, informatique pour la finance et gestion des risques.
+- **3e année** : parcours cybersécurité (SecNumEdu), IA/Data Science, M2 recherche (MoSIG).
+- [Filières de l'Ensimag](https://ensimag.grenoble-inp.fr/fr/formation)
+
+</details>
+
+<details>
+<summary>Toulouse INP – ENSEEIHT (N7) — Département Sciences du Numérique</summary>
+
+- **1re année** : programmation impérative/fonctionnelle/objet, systèmes, réseaux, probabilités, calcul scientifique, architecture.
+- **Parcours (2A–3A)** : *Logiciel* (génie logiciel, méthodes formelles, logiciels critiques), *Systèmes et Réseaux* (distribué, cloud, 5G, IoT), *Cybersécurité*, *IA et Big Data*, *Calcul Haute Performance (HPC)*, *Image & Multimédia*.
+- [Programme Sciences du Numérique](https://www.enseeiht.fr/fr/formation/formation-ingenieur/sciences-du-numerique.html)
+
+</details>
+
+<details>
+<summary>ENSEIRB-MATMECA, ISIMA, CY Tech, ENSICAEN</summary>
+
+- **ENSEIRB-MATMECA (filière Informatique)** : tronc commun (systèmes, réseaux, compilation, algo, génie logiciel) puis options *IA*, *Génie logiciel*, *Systèmes répartis et sécurité*, *Robotique*, *Calcul haute performance*, *Images et sons*.
+- **ISIMA (100 % informatique)** : 5 filières métiers dès la 2e année — *Informatique des systèmes embarqués*, *Génie logiciel et systèmes informatiques*, *Systèmes d'information et aide à la décision*, *Modélisation mathématique et science des données*, *Réseaux et sécurité informatique*.
+- **CY Tech** : spécialisation *Génie Informatique* (cloud, IA, cybersécurité, ingénierie logicielle, systèmes embarqués).
+- **ENSICAEN (filière Informatique)** : majeures *E-paiement et cybersécurité*, *Image et multimédia*, *Intelligence artificielle et science des données*.
+
+</details>
+
+</details>
+
 ## Banque e3a-Polytech et autres concours
 
 | École / Réseau | Ville | Places MPI | Particularités et spécialités |
@@ -80,6 +300,15 @@ Les écrits sont communs avec la banque Mines-Ponts ; les admissibles aux deux c
 | [**EFREI Paris**](https://www.efrei.fr/) | Villejuif / Bordeaux | ~50–60 | École privée du numérique (banque e3a-Polytech) : cybersécurité, data & IA, génie logiciel, cloud. |
 | [**EPITA**](https://www.epita.fr/) | Le Kremlin-Bicêtre (et campus) | ~15–20 | École privée très orientée informatique pure : systèmes, cybersécurité, IA, génie logiciel (concours EPITA/IPSA/ESME). |
 | [**ENSIM**](https://ensim.univ-lemans.fr/) | Le Mans | ~2–6 | École publique (banque e3a-Polytech) avec spécialité informatique : systèmes temps réel/embarqués et interaction personne-système. |
+
+<details>
+<summary>Détail des programmes et spécialités informatique (e3a-Polytech et autres)</summary>
+
+- **Réseau Polytech** : chaque école propose sa spécialité informatique en 3 ans (ex. *Informatique* à Polytech Lyon, Nice Sophia, Nantes, Grenoble, Montpellier ; *Électronique et Informatique* à Polytech Sorbonne) avec options IA, génie logiciel, systèmes embarqués, cybersécurité et science des données.
+- **EPITA** : forte intensité pratique en 1re année (C, C++, systèmes Unix, architecture, algorithmique) suivie de majeures en 2e/3e année : *Systèmes, Réseaux et Sécurité (SRS)*, *Systèmes Embarqués et Temps Réel (GISTRE)*, *Recherche et Développement (LRE)*, *Data Science & IA (SCIA)*, *Image*, *Multimédia et Logiciel (MTI)*.
+- **EFREI Paris** : majeures en *Cybersécurité & Cloud*, *Data & IA*, *Software Engineering*, *Imagerie et Réalité Virtuelle*.
+
+</details>
 
 ## Admissions sur dossier (hors concours SCEI)
 
