@@ -2,6 +2,7 @@
   - [DS 1 : Mines-Ponts 2019 - Morphismes](doc:ds/ds1)
   - [DM 1 : Centrale 2017 - Mots synchronisants](centrale-2017-mp-informatique): cor
   - [DS 2 : Langages unaires](langages-unaires): cor
+  - [DS 3 : Logique et machines de Turing](ds3): cor
 - TP
   - tp-automates: cor
   - tp-cyk: cor

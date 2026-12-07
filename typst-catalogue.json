@@ -252,6 +252,10 @@
     "titre": "Exercice CCP (sujet zéro MPI)"
   },
   {
+    "id": "preliminaires",
+    "titre": "Exercice de logique et décidabilité"
+  },
+  {
     "id": "fonction-takagi",
     "titre": "Fonction de Takagi"
   },
@@ -362,6 +366,10 @@
   {
     "id": "cours-logique-premier-ordre",
     "titre": "Logique du premier ordre"
+  },
+  {
+    "id": "ds3",
+    "titre": "Logique et machines de Turing"
   },
   {
     "id": "cours-logique-propositionnelle",
@@ -558,6 +566,10 @@
   {
     "id": "td-kleene",
     "titre": "TD – Théorème de Kleene"
+  },
+  {
+    "id": "machines-turing-preuve",
+    "titre": "Théorème de Church–Turing"
   },
   {
     "id": "compacite",
