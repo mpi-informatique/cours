@@ -173,8 +173,8 @@ const config: Config = {
           label: "Liens",
         },
         {
-          href: "https://prepas.org/index.php?document=73",
-          label: "Programme",
+          href: "https://mpi-informatique.github.io/exercices",
+          label: "Exercices",
           position: "right",
         },
         {
