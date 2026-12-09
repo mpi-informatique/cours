@@ -6,6 +6,8 @@
     - [Algorithms, Erickson](https://jeffe.cs.illinois.edu/teaching/algorithms)
     - [Introduction to Algorithms, MIT](https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY)
     - [Advanced Data Structures, MIT](https://www.youtube.com/playlist?list=PLUl4u3cNGP61hsJNdULdudlRL493b-XZf)
+- Complexité et décidabilité
+    - [Algorithmic Lower Bounds: Fun with Hardness Proofs, MIT](https://courses.csail.mit.edu/6.5440/fall23/lectures/L01.html)
 - Logique
     - [Programmer pour démontrer, Leroy](https://www.college-de-france.fr/fr/agenda/cours/programmer-demontrer-la-correspondance-de-curry-howard-aujourd-hui)
     - [Software Foundations in Coq, Clarkson](https://www.youtube.com/playlist?list=PLre5AT9JnKShFK9l9HYzkZugkJSsXioFs)
