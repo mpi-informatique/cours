@@ -117,7 +117,7 @@ const config: Config = {
           position: "right",
         },
         // {to: '/', label: 'Cahier de texte'},
-        // {to: 'https://prepas.org/index.php?document=73', label: 'Programme officiel'},
+        {to: 'https://prepas.org/index.php?document=73', label: 'Programme officiel'},
         {
           type: "doc",
           docId: "concours/concours",

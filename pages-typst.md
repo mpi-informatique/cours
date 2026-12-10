@@ -8,6 +8,7 @@
   - tp-cyk: cor
   - tp-deduction-naturelle: cor
   - tp-inference-type: cor
+  - tp-reductions-np
 - Langages
   - Langages réguliers
     - cours-langages
@@ -36,7 +37,7 @@
   - cours-logique-propositionnelle
   - td-logique-propositionnelle: cor
   - cours-deduction-naturelle
-  - td-deduction-naturelle
+  - td-deduction-naturelle: cor
   - cours-logique-premier-ordre
   - [Exercices de déduction naturelle](https://mpi-informatique.github.io/deduction-naturelle/)
 - Algorithmique
