@@ -16,6 +16,10 @@
     "titre": "Ambiguïté et langages réguliers"
   },
   {
+    "id": "tp-reductions-np",
+    "titre": "Appartenance à NP et réductions polynomiales"
+  },
+  {
     "id": "deux-piles-consecutifs",
     "titre": "Apparition de deux Piles consécutifs"
   },
