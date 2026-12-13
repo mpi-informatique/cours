@@ -16,12 +16,12 @@
     "titre": "Ambiguïté et langages réguliers"
   },
   {
-    "id": "tp-reductions-np",
-    "titre": "Appartenance à NP et réductions polynomiales"
-  },
-  {
     "id": "deux-piles-consecutifs",
     "titre": "Apparition de deux Piles consécutifs"
+  },
+  {
+    "id": "tp-reductions-np",
+    "titre": "Appartenance à NP et réductions polynomiales"
   },
   {
     "id": "arbres-decision",
@@ -90,6 +90,10 @@
   {
     "id": "urne-tirages-conditionnels",
     "titre": "Choix d'une urne et tirages successifs"
+  },
+  {
+    "id": "clauses-horn-modele-minimal",
+    "titre": "Clauses de Horn et plus petit modèle"
   },
   {
     "id": "ens-oral-mp-cloture-commutative-langage",
@@ -200,6 +204,10 @@
     "titre": "Décidabilité"
   },
   {
+    "id": "decidable-ou-indecidable",
+    "titre": "Décidable ou indécidable ?"
+  },
+  {
     "id": "cours-deduction-naturelle",
     "titre": "Déduction naturelle"
   },
@@ -246,6 +254,10 @@
   {
     "id": "ensembles-inevitables",
     "titre": "Ensembles inévitables de mots"
+  },
+  {
+    "id": "stabilites-et-enumerations",
+    "titre": "Ensembles récursivement énumérables"
   },
   {
     "id": "exemples-langages-reguliers",
@@ -346,6 +358,10 @@
   {
     "id": "langages-unaires",
     "titre": "Langages unaires"
+  },
+  {
+    "id": "castor-affaire",
+    "titre": "Le castor affairé"
   },
   {
     "id": "seuil-logarithmique",
@@ -456,6 +472,14 @@
     "titre": "Probabilité qu'aucun événement d'une suite ne se réalise"
   },
   {
+    "id": "correspondance-de-post",
+    "titre": "Problème de correspondance de Post"
+  },
+  {
+    "id": "max-sat",
+    "titre": "Problème MAX-SAT et approximation"
+  },
+  {
     "id": "produit-suites-uniformes-bornees",
     "titre": "Produit de deux suites uniformément convergentes"
   },
@@ -496,12 +520,12 @@
     "titre": "Réduction en rang un"
   },
   {
-    "id": "ens-oral-mp-reparation-langage",
-    "titre": "Réparation de mots pour un langage régulier"
+    "id": "reduction-automate-preuve",
+    "titre": "Réductions d'automates à PREUVE"
   },
   {
-    "id": "clauses-satisfaites",
-    "titre": "Satisfaire beaucoup de clauses"
+    "id": "ens-oral-mp-reparation-langage",
+    "titre": "Réparation de mots pour un langage régulier"
   },
   {
     "id": "monoides-libres-codes",
@@ -552,6 +576,10 @@
     "titre": "TD – Automates"
   },
   {
+    "id": "td-decidabilite",
+    "titre": "TD – Décidabilité"
+  },
+  {
     "id": "td-deduction-naturelle",
     "titre": "TD – Déduction naturelle"
   },
@@ -572,6 +600,10 @@
     "titre": "TD – Théorème de Kleene"
   },
   {
+    "id": "arret-universel-existentiel",
+    "titre": "Terminaison existentielle et universelle"
+  },
+  {
     "id": "theoreme-church",
     "titre": "Théorème de Church"
   },
@@ -582,6 +614,10 @@
   {
     "id": "cours-kleene",
     "titre": "Théorème de Kleene"
+  },
+  {
+    "id": "theoreme-kleene-quines",
+    "titre": "Théorème de récursion de Kleene et quines"
   },
   {
     "id": "tp-cyk",
