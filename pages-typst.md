@@ -43,4 +43,4 @@
 - Algorithmique
   - cours-decidabilite
   - cours-complexite
-  - cours-cycle-hamiltonien
+  - cours-hamiltonien

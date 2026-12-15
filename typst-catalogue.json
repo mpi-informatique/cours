@@ -124,8 +124,8 @@
     "titre": "Complexité"
   },
   {
-    "id": "cours-cycle-hamiltonien",
-    "titre": "Complexité : cycle hamiltonien (bonus)"
+    "id": "cours-hamiltonien",
+    "titre": "Complexité : graphes hamiltoniens (bonus)"
   },
   {
     "id": "completude",
