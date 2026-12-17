@@ -8,7 +8,7 @@
   - tp-cyk: cor
   - tp-deduction-naturelle: cor
   - tp-inference-type: cor
-  - tp-reductions-np
+  - tp-reductions-np: cor
 - Langages
   - Langages réguliers
     - cours-langages
