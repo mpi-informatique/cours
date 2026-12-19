@@ -117,7 +117,7 @@ const config: Config = {
           position: "right",
         },
         // {to: '/', label: 'Cahier de texte'},
-        {to: 'https://prepas.org/index.php?document=73', label: 'Programme officiel'},
+        {to: 'https://prepas.org/index.php?document=73', label: 'Programme'},
         {
           type: "doc",
           docId: "concours/concours",
@@ -171,6 +171,7 @@ const config: Config = {
           type: "doc",
           docId: "liens/liens",
           label: "Liens",
+          position: "right",
         },
         {
           href: "https://mpi-informatique.github.io/exercices",
