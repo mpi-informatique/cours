@@ -7,6 +7,18 @@ import { generatePages, loadCatalogue, parsePages } from './typst-pages.mjs';
 
 const catalogue = [{ id: 'cours-langages', titre: 'Langages réguliers' }, { id: 'td-langage', titre: 'TD : Langages réguliers' }];
 
+test('Le menu versionné peut être généré avec le catalogue versionné', () => {
+  const root = mkdtempSync(join(tmpdir(), 'mpi-typst-menu-'));
+  try {
+    writeFileSync(join(root, 'pages-typst.md'), readFileSync(new URL('../pages-typst.md', import.meta.url)));
+    const savedCatalogue = JSON.parse(readFileSync(new URL('../typst-catalogue.json', import.meta.url), 'utf8'));
+    generatePages(root, savedCatalogue);
+    assert.equal(existsSync(join(root, 'docs/typst/navigation.json')), true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('Un catalogue distant en retard conserve les nouvelles pages versionnées et actualise les titres connus', async t => {
   const root = mkdtempSync(join(tmpdir(), 'mpi-typst-catalogue-'));
   try {
