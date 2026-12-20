@@ -2,7 +2,14 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-// La structure TreeNode est fournie par LeetCode.
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
 // Renvoie la hauteur de r (-1 si vide), ou -2 si r n'est pas équilibré
 static int hauteur(struct TreeNode *r) {
     if (r == NULL) return -1;

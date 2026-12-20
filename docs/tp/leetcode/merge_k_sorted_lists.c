@@ -1,6 +1,12 @@
 #include <stddef.h>
 
-// La structure ListNode est fournie par LeetCode.
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
 // Fusionne deux listes chaînées triées
 static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
     if (a == NULL) return b;

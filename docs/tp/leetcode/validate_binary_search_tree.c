@@ -2,7 +2,14 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-// La structure TreeNode est fournie par LeetCode.
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
 // Vérifie que toutes les clés de r sont strictement dans ]min, max[
 static bool verifier(struct TreeNode *r, long long min, long long max) {
     if (r == NULL) return true;

@@ -1,6 +1,13 @@
 #include <stddef.h>
 
-// La structure TreeNode est fournie par LeetCode.
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
 // Renvoie la hauteur de r (-1 si vide) et met à jour le diamètre maximal *diam
 static int hauteur(struct TreeNode *r, int *diam) {
     if (r == NULL) return -1;
