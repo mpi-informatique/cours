@@ -145,7 +145,7 @@ $$
   <LeetCode
     slug="count-good-numbers"
     description="Compter les chaînes de $n$ chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo $10^9 + 7$)."
-    indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire."
+    indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire (en `long long` pour éviter le débordement lors des multiplications)."
     solution={CountGoodNumbers}
   >
 
@@ -180,7 +180,7 @@ $$
   <LeetCode
     slug="koko-eating-bananas"
     description="Vitesse minimale pour manger tous les tas de bananes en au plus $h$ heures."
-    indication="Dichotomie sur la vitesse $v$."
+    indication="Dichotomie sur la vitesse $v$ (accumuler le nombre d'heures en `long long` pour éviter le débordement)."
     solution={KokoBananas}
   >
 
@@ -316,7 +316,7 @@ $$
   <LeetCode
     slug="validate-binary-search-tree"
     description="Vérifier qu'un arbre binaire est un arbre binaire de recherche."
-    indication="Parcourir l'arbre en transmettant l'intervalle ouvert `]min, max[` dans lequel doivent se trouver toutes les clés du sous-arbre courant."
+    indication="Parcourir l'arbre en transmettant l'intervalle ouvert `]min, max[` dans lequel doivent se trouver toutes les clés du sous-arbre courant (utiliser `long long` pour les bornes afin de gérer `INT_MIN` et `INT_MAX`)."
     solution={ValidateBST}
   />
 </LeetCodeTable>
@@ -341,7 +341,7 @@ $$
   <LeetCode
     slug="find-edges-in-shortest-paths"
     description="Identifier les arêtes appartenant à au moins un plus court chemin de $0$ à $n - 1$."
-    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis $0$ et depuis $n - 1$, puis tester chaque arête dans les deux sens."
+    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis $0$ et depuis $n - 1$, puis tester chaque arête dans les deux sens (stocker les distances en `long long` pour éviter le débordement)."
     solution={FindEdges}
   >
 
@@ -367,7 +367,7 @@ $$
   <LeetCode
     slug="reverse-pairs"
     description="Compter les couples $(i, j)$ tels que `i < j` et `nums[i] > 2 * nums[j]`."
-    indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner."
+    indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner (passer en `long long` pour éviter le débordement de `2 * nums[j]`)."
     solution={ReversePairs}
   />
   <LeetCode
@@ -379,7 +379,7 @@ $$
   <LeetCode
     slug="shortest-palindrome"
     description="Plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
-    indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée."
+    indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée (en `long long` pour éviter le débordement lors des multiplications)."
     solution={ShortestPalindrome}
   >
 

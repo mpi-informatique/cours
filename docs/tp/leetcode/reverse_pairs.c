@@ -9,7 +9,7 @@ int trier(int *a, int *tmp, int g, int d) {
     // Comptage des paires croisées entre les deux moitiés triées
     int j = m;
     for (int i = g; i < m; i++) {
-        while (j < d && (long long)a[i] > 2LL * a[j]) j++;
+        while (j < d && a[i] > 2 * (long long)a[j]) j++; // long long évite le débordement de 2 * a[j]
         nb += j - m;
     }
     // Fusion des deux moitiés triées
