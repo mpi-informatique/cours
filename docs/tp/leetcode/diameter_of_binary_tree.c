@@ -9,7 +9,7 @@
  * };
  */
 // Renvoie la hauteur de r (-1 si vide) et met à jour le diamètre maximal *diam
-// On peut aussi renvoyer un struct contenant la hauteur et le diamètre.
+// On peut aussi renvoyer un struct contenant la hauteur et le diamètre
 static int hauteur(struct TreeNode *r, int *diam) {
     if (r == NULL) return -1;
     int hg = hauteur(r->left, diam);
