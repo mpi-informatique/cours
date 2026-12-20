@@ -13,33 +13,31 @@ static void ajouter_voisin(voisin **adj, int u, int v) {
     adj[u] = m;
 }
 
-// Colorie la composante de u avec les couleurs 1 et -1 ; renvoie false en cas de conflit
-static bool colorier(voisin **adj, int *couleur, int u, int c) {
-    couleur[u] = c;
+// Colorie la composante de u avec 1 et -1 ; renvoie false en cas de conflit
+static bool colorier(voisin **adj, int *coul, int u, int c) {
+    coul[u] = c;
     for (voisin *v = adj[u]; v != NULL; v = v->suivant) {
-        if (couleur[v->sommet] == c) return false;
-        if (couleur[v->sommet] == 0 && !colorier(adj, couleur, v->sommet, -c)) return false;
+        if (coul[v->sommet] == c) return false;
+        if (coul[v->sommet] == 0 && !colorier(adj, coul, v->sommet, -c)) return false;
     }
     return true;
 }
 
 bool possibleBipartition(int n, int **dislikes, int dislikesSize, int *dislikesColSize) {
-    // Construction des listes d'adjacence (sommets numérotés de 1 à n)
-    voisin **adj = malloc((n + 1) * sizeof(voisin *));
-    int *couleur = malloc((n + 1) * sizeof(int)); // 0 : non colorié, 1 ou -1 : couleur
+    voisin **adj = malloc((n + 1) * sizeof(voisin *)); // listes d'adjacence (1..n)
+    int *coul = malloc((n + 1) * sizeof(int));         // coul[u] = 0 (non vu), 1 ou -1
     for (int i = 1; i <= n; i++) {
         adj[i] = NULL;
-        couleur[i] = 0;
+        coul[i] = 0;
     }
     for (int i = 0; i < dislikesSize; i++) {
         ajouter_voisin(adj, dislikes[i][0], dislikes[i][1]);
         ajouter_voisin(adj, dislikes[i][1], dislikes[i][0]);
     }
 
-    // Test de 2-coloration sur chaque composante connexe
     bool possible = true;
     for (int s = 1; s <= n && possible; s++)
-        if (couleur[s] == 0 && !colorier(adj, couleur, s, 1)) possible = false;
+        if (coul[s] == 0 && !colorier(adj, coul, s, 1)) possible = false;
 
     for (int i = 1; i <= n; i++) {
         voisin *m = adj[i];
@@ -50,6 +48,6 @@ bool possibleBipartition(int n, int **dislikes, int dislikesSize, int *dislikesC
         }
     }
     free(adj);
-    free(couleur);
+    free(coul);
     return possible;
 }

@@ -3,16 +3,14 @@
 #include <stdlib.h>
 
 typedef struct voisin {
-    int sommet;
-    int poids;
+    int sommet, poids;
     struct voisin *suivant;
 } voisin;
 
-// Élément de la file de priorité (tas binaire min selon distance)
 typedef struct {
     int sommet;
     long long distance;
-} element;
+} element; // élément du tas binaire min (file de priorité)
 
 static void ajouter_voisin(voisin **adj, int u, int v, int poids) {
     voisin *m = malloc(sizeof(voisin));
@@ -53,11 +51,11 @@ static element retirer(element *tas, int *taille) {
     return minimum;
 }
 
-// Algorithme de Dijkstra depuis depart ; résultats dans distance[0..n-1]
-static void dijkstra(int n, int m, voisin **adj, int depart, long long *distance) {
+// Algorithme de Dijkstra depuis depart ; résultats dans dist[0..n-1]
+static void dijkstra(int n, int m, voisin **adj, int depart, long long *dist) {
     long long infini = LLONG_MAX / 4; // évite tout débordement lors des additions
-    for (int i = 0; i < n; i++) distance[i] = infini;
-    distance[depart] = 0;
+    for (int i = 0; i < n; i++) dist[i] = infini;
+    dist[depart] = 0;
 
     element *tas = malloc((2 * m + 1) * sizeof(element));
     int taille = 0;
@@ -65,11 +63,11 @@ static void dijkstra(int n, int m, voisin **adj, int depart, long long *distance
 
     while (taille > 0) {
         element e = retirer(tas, &taille);
-        if (e.distance != distance[e.sommet]) continue; // entrée obsolète
+        if (e.distance != dist[e.sommet]) continue; // entrée obsolète
         for (voisin *v = adj[e.sommet]; v != NULL; v = v->suivant) {
             long long d = e.distance + v->poids;
-            if (d < distance[v->sommet]) {
-                distance[v->sommet] = d;
+            if (d < dist[v->sommet]) {
+                dist[v->sommet] = d;
                 inserer(tas, &taille, v->sommet, d);
             }
         }
@@ -78,28 +76,26 @@ static void dijkstra(int n, int m, voisin **adj, int depart, long long *distance
 }
 
 bool *findAnswer(int n, int **edges, int edgesSize, int *edgesColSize, int *returnSize) {
-    // Construction des listes d'adjacence du graphe non orienté
-    voisin **adj = malloc(n * sizeof(voisin *));
+    voisin **adj = malloc(n * sizeof(voisin *)); // listes d'adjacence
     for (int i = 0; i < n; i++) adj[i] = NULL;
     for (int i = 0; i < edgesSize; i++) {
         ajouter_voisin(adj, edges[i][0], edges[i][1], edges[i][2]);
         ajouter_voisin(adj, edges[i][1], edges[i][0], edges[i][2]);
     }
 
-    // Distances minimales depuis 0 et depuis n - 1
-    long long *debut = malloc(n * sizeof(long long));
-    long long *fin = malloc(n * sizeof(long long));
-    dijkstra(n, edgesSize, adj, 0, debut);
-    dijkstra(n, edgesSize, adj, n - 1, fin);
+    long long *d0 = malloc(n * sizeof(long long)); // d0[u] = distance minimale depuis 0
+    long long *dn = malloc(n * sizeof(long long)); // dn[u] = distance minimale depuis n - 1
+    dijkstra(n, edgesSize, adj, 0, d0);
+    dijkstra(n, edgesSize, adj, n - 1, dn);
 
     // Une arête (u, v) appartient à un plus court chemin ssi d(0,u) + w + d(v,n-1) = d(0,n-1)
     long long infini = LLONG_MAX / 4;
-    bool *reponse = malloc((edgesSize > 0 ? edgesSize : 1) * sizeof(bool));
+    bool *rep = malloc((edgesSize > 0 ? edgesSize : 1) * sizeof(bool));
     for (int i = 0; i < edgesSize; i++) {
         int u = edges[i][0], v = edges[i][1], poids = edges[i][2];
-        reponse[i] = debut[n - 1] < infini &&
-                     (debut[u] + poids + fin[v] == debut[n - 1] ||
-                      debut[v] + poids + fin[u] == debut[n - 1]);
+        rep[i] = d0[n - 1] < infini &&
+                 (d0[u] + poids + dn[v] == d0[n - 1] ||
+                  d0[v] + poids + dn[u] == d0[n - 1]);
     }
     *returnSize = edgesSize;
 
@@ -112,7 +108,7 @@ bool *findAnswer(int n, int **edges, int edgesSize, int *edgesColSize, int *retu
         }
     }
     free(adj);
-    free(debut);
-    free(fin);
-    return reponse;
+    free(d0);
+    free(dn);
+    return rep;
 }
