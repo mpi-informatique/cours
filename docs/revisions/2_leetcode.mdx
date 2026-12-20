@@ -1,0 +1,127 @@
+---
+hide_table_of_contents: false
+hide_title: true
+title: "Exercices LeetCode"
+---
+
+import CodeBlock from "@theme/CodeBlock";
+import FindChampion from "!!raw-loader!./leetcode/find_champion_ii.c";
+import MergeTwoLists from "!!raw-loader!./leetcode/merge_two_sorted_lists.c";
+import LongestSubstring from "!!raw-loader!./leetcode/longest_substring_without_repeating_characters.c";
+import LongestPalindrome from "!!raw-loader!./leetcode/longest_palindromic_substring.c";
+import MaximumSubarray from "!!raw-loader!./leetcode/maximum_subarray.c";
+import MinPathSum from "!!raw-loader!./leetcode/minimum_path_sum.c";
+import MinCost from "!!raw-loader!./leetcode/min_cost_to_connect_all_points.c";
+import NumberOfIslands from "!!raw-loader!./leetcode/number_of_islands.c";
+import PossibleBipartition from "!!raw-loader!./leetcode/possible_bipartition.c";
+import FindEdges from "!!raw-loader!./leetcode/find_edges_in_shortest_paths.c";
+import MergeKLists from "!!raw-loader!./leetcode/merge_k_sorted_lists.c";
+import ShortestCycle from "!!raw-loader!./leetcode/shortest_cycle_in_a_graph.c";
+import ShortestPalindrome from "!!raw-loader!./leetcode/shortest_palindrome.c";
+import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
+
+export function LeetCode({ slug, indication, solution }) {
+  return (
+    <li>
+      <a href={`https://leetcode.com/problems/${slug}/`}>
+        {slug
+          .split("-")
+          .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
+          .join(" ")}
+      </a>
+      <details>
+        <summary>Indication</summary>
+        {indication}
+      </details>
+      <details>
+        <summary>Solution</summary>
+        <CodeBlock language="c">{solution}</CodeBlock>
+      </details>
+    </li>
+  );
+}
+
+## Facile
+
+<ul>
+  <LeetCode
+    slug="find-champion-ii"
+    indication="Chercher s'il existe un unique sommet de degré entrant nul."
+    solution={FindChampion}
+  />
+  <LeetCode
+    slug="merge-two-sorted-lists"
+    indication="Comparer les premières valeurs des deux listes et construire la liste fusionnée."
+    solution={MergeTwoLists}
+  />
+</ul>
+
+## Moyen
+
+<ul>
+  <LeetCode
+    slug="longest-substring-without-repeating-characters"
+    indication="Maintenir une fenêtre sans doublon et la dernière position de chaque caractère."
+    solution={LongestSubstring}
+  />
+  <LeetCode
+    slug="longest-palindromic-substring"
+    indication="Chercher le plus long palindrome autour de chaque centre possible."
+    solution={LongestPalindrome}
+  />
+  <LeetCode
+    slug="maximum-subarray"
+    indication="Parcourir le tableau en conservant la somme maximale d'un sous-tableau se terminant à chaque indice."
+    solution={MaximumSubarray}
+  />
+  <LeetCode
+    slug="minimum-path-sum"
+    indication="Calculer par programmation dynamique le coût minimal pour atteindre chaque case depuis la première."
+    solution={MinPathSum}
+  />
+  <LeetCode
+    slug="min-cost-to-connect-all-points"
+    indication="Chercher un arbre couvrant de poids minimal pour le graphe complet des points."
+    solution={MinCost}
+  />
+  <LeetCode
+    slug="number-of-islands"
+    indication="Compter les composantes connexes par des parcours de la grille."
+    solution={NumberOfIslands}
+  />
+  <LeetCode
+    slug="possible-bipartition"
+    indication="Colorier chaque composante connexe avec deux couleurs."
+    solution={PossibleBipartition}
+  />
+</ul>
+
+## Difficile
+
+<ul>
+  <LeetCode
+    slug="find-edges-in-shortest-paths"
+    indication="Calculer les distances depuis les deux extrémités, puis tester chaque arête dans les deux sens."
+    solution={FindEdges}
+  />
+  <LeetCode
+    slug="merge-k-sorted-lists"
+    indication="Fusionner récursivement les deux moitiés des listes, puis fusionner les deux résultats."
+    solution={MergeKLists}
+  />
+  <LeetCode
+    slug="shortest-cycle-in-a-graph"
+    indication="Lancer un parcours en largeur depuis chaque sommet et chercher les arêtes qui ferment un cycle."
+    solution={ShortestCycle}
+  />
+  <LeetCode
+    slug="shortest-palindrome"
+    indication="Chercher le plus long préfixe palindrome à l'aide des bords d'un mot."
+    solution={ShortestPalindrome}
+  />
+  <LeetCode
+    slug="trapping-rain-water"
+    indication="Pour chaque position, considérer les hauteurs maximales à gauche et à droite."
+    solution={TrappingRainWater}
+  />
+</ul>
