@@ -16,31 +16,36 @@ help:
 		'make format        Format the project with Prettier' \
 		'make deploy        Deploy the site to GitHub Pages'
 
+node_modules/.package-lock.json: package-lock.json
+	$(NPM) ci
+	@touch $@
+
 install:
 	$(NPM) ci
+	@touch node_modules/.package-lock.json
 
-dev:
+dev: node_modules/.package-lock.json
 	$(NPM) run start
 
-build:
+build: node_modules/.package-lock.json
 	$(NPM) run build
 
-preview:
+preview: node_modules/.package-lock.json
 	$(NPM) run serve
 
-clean:
+clean: node_modules/.package-lock.json
 	$(NPM) run clear
 
-typecheck:
+typecheck: node_modules/.package-lock.json
 	$(NPM) run typecheck
 
-format:
+format: node_modules/.package-lock.json
 	$(NPM) run format
 
-format-check:
+format-check: node_modules/.package-lock.json
 	$(NPM) run format:check
 
 check: format-check typecheck build
 
-deploy:
+deploy: node_modules/.package-lock.json
 	GIT_USER=$(GIT_USER) $(NPM) run deploy

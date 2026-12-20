@@ -124,10 +124,6 @@
     "titre": "Complexité"
   },
   {
-    "id": "cours-hamiltonien",
-    "titre": "Complexité : graphes hamiltoniens"
-  },
-  {
     "id": "completude",
     "titre": "Complétude de la logique classique"
   },
@@ -766,5 +762,73 @@
   {
     "id": "ens-oral-mp-evaluation-acceleree-automates",
     "titre": "Évaluation accélérée d'automates"
+  },
+  {
+    "id": "anneau-boole-fini",
+    "titre": "Classification des anneaux de Boole finis"
+  },
+  {
+    "id": "k-color",
+    "titre": "Coloration de graphes (k-COLOR)"
+  },
+  {
+    "id": "complexite-algorithme-euclide",
+    "titre": "Complexité de l'algorithme d'Euclide"
+  },
+  {
+    "id": "cours-complexite-correction",
+    "titre": "Complexité et correction – MP2I"
+  },
+  {
+    "id": "ensembles-dominants",
+    "titre": "Ensembles dominants"
+  },
+  {
+    "id": "groupe-elements-ordre-deux",
+    "titre": "Groupes dont tout élément est d'ordre au plus 2"
+  },
+  {
+    "id": "inversibles-z-sur-nz-puissances",
+    "titre": "Inversibles et puissances dans Z/nZ"
+  },
+  {
+    "id": "ideaux-polynomes-irreductibles",
+    "titre": "Irréductibles, Bézout et idéaux dans R[X]"
+  },
+  {
+    "id": "centrale-2023-mpi-informatique",
+    "titre": "Problème du voyageur de commerce"
+  },
+  {
+    "id": "produit-deux-sous-groupes",
+    "titre": "Produit de deux sous-groupes"
+  },
+  {
+    "id": "cloture-p-np",
+    "titre": "Propriétés de clôture des classes P et NP"
+  },
+  {
+    "id": "sous-anneau-denominateur-impair",
+    "titre": "Rationnels à dénominateur impair"
+  },
+  {
+    "id": "systeme-congruences-idempotents",
+    "titre": "Système de congruences et idempotents de Z/nZ"
+  },
+  {
+    "id": "td-complexite",
+    "titre": "TD – Complexité"
+  },
+  {
+    "id": "groupe-ordre-pair-wilson",
+    "titre": "Éléments d'ordre 2 et théorème de Wilson"
+  },
+  {
+    "id": "equations-anneau-z-sur-nz",
+    "titre": "Équations linéaires dans Z/nZ"
+  },
+  {
+    "id": "cours-hamiltonien",
+    "titre": "Complexité : graphes hamiltoniens (bonus)"
   }
 ]

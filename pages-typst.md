@@ -44,4 +44,3 @@
   - cours-decidabilite
   - td-decidabilite: cor
   - cours-complexite
-  - cours-hamiltonien
