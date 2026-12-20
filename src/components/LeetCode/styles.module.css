@@ -11,16 +11,16 @@
 }
 
 .colProblem {
-  width: 24%;
+  width: 26%;
   font-weight: 500;
 }
 
 .colDesc {
-  width: 52%;
+  width: 56%;
 }
 
 .colActions {
-  width: 24%;
+  width: 18%;
   white-space: nowrap;
   text-align: right;
 }
