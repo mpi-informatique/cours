@@ -1,6 +1,7 @@
 #include <stddef.h>
 
-/* La structure ListNode est fournie par LeetCode. */
+// La structure ListNode est fournie par LeetCode.
+// Fusionne deux listes chaînées triées
 static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
     if (a == NULL) return b;
     if (b == NULL) return a;
@@ -12,6 +13,7 @@ static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
     return b;
 }
 
+// Diviser pour régner : fusionne les listes d'indices [debut, fin[
 static struct ListNode *fusion_intervalle(struct ListNode **lists, int debut, int fin) {
     if (debut == fin) return NULL;
     if (debut + 1 == fin) return lists[debut];

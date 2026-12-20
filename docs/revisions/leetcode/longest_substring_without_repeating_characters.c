@@ -1,7 +1,9 @@
 int lengthOfLongestSubstring(char *s) {
+    // derniere[c] : dernier indice où le caractère ASCII c a été vu (-1 si jamais vu)
     int derniere[128];
     for (int i = 0; i < 128; i++) derniere[i] = -1;
 
+    // Invariant : s[debut..fin] ne contient aucun caractère répété
     int debut = 0;
     int max = 0;
     for (int fin = 0; s[fin] != '\0'; fin++) {
