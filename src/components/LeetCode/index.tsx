@@ -25,7 +25,7 @@ export function LeetCodeTable({
           <tr>
             <th className={styles.colProblem}>Problème</th>
             <th className={styles.colDesc}>Description</th>
-            <th className={styles.colActions}>Aide</th>
+            <th className={styles.colActions}></th>
           </tr>
         </thead>
         <tbody>{children}</tbody>
@@ -52,6 +52,9 @@ export function LeetCode({
       .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
       .join(" ");
 
+  const file = `${slug.replace(/-/g, "_")}.c`;
+  const skeletonUrl = `https://github.com/mpi-informatique/tp-environnement/blob/main/leetcode/${file}`;
+
   return (
     <>
       <tr>
@@ -67,6 +70,15 @@ export function LeetCode({
         <td className={styles.colDesc}>{description}</td>
         <td className={styles.colActions}>
           <div className={styles.actions}>
+            <a
+              href={skeletonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btn}
+              title={`Ouvrir leetcode/${file} dans tp-environnement`}
+            >
+              Squelette
+            </a>
             <button
               type="button"
               className={clsx(styles.btn, showIndication && styles.btnActive)}
