@@ -68,15 +68,31 @@ Les tests dans le Codespace ne sont pas forcément les mêmes que sur LeetCode.
   <LeetCode
     slug="balanced-binary-tree"
     description="Tester si un arbre binaire est équilibré en hauteur."
-    indication="Calculer la hauteur de chaque sous-arbre par parcours postfixe (avec hauteur -1 pour l'arbre vide) et renvoyer une valeur sentinelle dès qu'un déséquilibre apparaît."
+    indication="Calculer la hauteur de chaque sous-arbre par parcours récursif (avec hauteur -1 pour l'arbre vide) et renvoyer une valeur sentinelle (ex : -2) dès qu'un déséquilibre apparaît."
     solution={BalancedBinaryTree}
-  />
+  >
+
+Un arbre $r$ de fils $g$ et $d$ est équilibré si et seulement si $g$ et $d$ sont équilibrés et $|h(g) - h(d)| \le 1$, avec :
+
+$$
+h(\varnothing) = -1, \qquad h(r) = 1 + \max\bigl(h(g),\; h(d)\bigr).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="diameter-of-binary-tree"
     description="Longueur du plus long chemin entre deux nœuds d'un arbre binaire."
-    indication="Calculer la hauteur de chaque sous-arbre par parcours postfixe et mettre à jour le plus long chemin passant par chaque nœud."
+    indication="Calculer la hauteur de chaque sous-arbre par parcours récursif et mettre à jour le plus long chemin passant par chaque nœud."
     solution={DiameterBinaryTree}
-  />
+  >
+
+Pour un sous-arbre $r$ de fils $g$ et $d$, on note $h(r)$ sa hauteur (avec $h(\varnothing) = -1$) et $\operatorname{diam}(r)$ son diamètre :
+
+$$
+h(r) = 1 + \max\bigl(h(g),\; h(d)\bigr), \qquad \operatorname{diam}(r) = \max\bigl(\operatorname{diam}(g),\; \operatorname{diam}(d),\; h(g) + h(d) + 2\bigr).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="find-champion-ii"
     description="Trouver l'unique sommet sans prédécesseur dans un graphe orienté acyclique."
@@ -125,7 +141,15 @@ $$
     description="Compter les chaînes de n chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo 10^9 + 7)."
     indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire."
     solution={CountGoodNumbers}
-  />
+  >
+
+Il y a $\lceil n/2 \rceil$ indices pairs (5 choix : $0, 2, 4, 6, 8$) et $\lfloor n/2 \rfloor$ indices impairs (4 choix : $2, 3, 5, 7$), soit :
+
+$$
+5^{\lceil n/2 \rceil} \cdot 4^{\lfloor n/2 \rfloor} \bmod (10^9 + 7).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="furthest-building-you-can-reach"
     description="Indice du plus lointain immeuble atteignable avec un stock de briques et d'échelles."
@@ -228,7 +252,18 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
     description="Calculer x puissance n pour un entier relatif n."
     indication="Utiliser l'exponentiation rapide en passant l'exposant en long long pour gérer n = INT_MIN sans débordement."
     solution={PowXN}
-  />
+  >
+
+Par exponentiation rapide ($x^{-n} = (1/x)^n$ pour $n > 0$) :
+
+$$
+x^0 = 1, \qquad x^n = \begin{cases}
+(x^2)^{n/2} & \text{si } n \text{ est pair} \\
+x \cdot (x^2)^{(n-1)/2} & \text{si } n \text{ est impair.}
+\end{cases}
+$$
+
+  </LeetCode>
   <LeetCode
     slug="search-in-rotated-sorted-array"
     description="Rechercher un élément dans un tableau trié ayant subi une rotation."
@@ -263,13 +298,29 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
     description="Somme maximale d'un chemin quelconque dans un arbre binaire."
     indication="Par parcours postfixe, calculer le gain maximal d'une branche descendant depuis chaque nœud (tronqué à 0) et mettre à jour le meilleur chemin passant par ce nœud."
     solution={BinaryTreeMaxPath}
-  />
+  >
+
+Pour un sous-arbre $r$ de valeur $v_r$ et de fils $g$ et $d$, on note $\gamma(r)$ le gain maximal d'une branche descendant depuis $r$ et $M(r)$ la somme maximale d'un chemin dans $r$ :
+
+$$
+\gamma(\varnothing) = 0, \quad \gamma(r) = v_r + \max\bigl(0,\; \gamma(g),\; \gamma(d)\bigr), \qquad M(r) = \max\bigl(M(g),\; M(d),\; v_r + \max(0, \gamma(g)) + \max(0, \gamma(d))\bigr).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="find-edges-in-shortest-paths"
     description="Identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
     indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis 0 et depuis n - 1, puis tester chaque arête dans les deux sens."
     solution={FindEdges}
-  />
+  >
+
+En notant $d_0(u)$ et $d_{n-1}(u)$ les distances minimales depuis $0$ et depuis $n - 1$, une arête $\{u, v\}$ de poids $w$ appartient à un plus court chemin de $0$ à $n - 1$ si et seulement si $d_0(n - 1) < +\infty$ et :
+
+$$
+d_0(u) + w + d_{n-1}(v) = d_0(n - 1) \quad \text{ou} \quad d_0(v) + w + d_{n-1}(u) = d_0(n - 1).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="median-of-two-sorted-arrays"
     description="Trouver la médiane de deux tableaux triés en temps logarithmique."
@@ -299,7 +350,15 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
     description="Plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
     indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée."
     solution={ShortestPalindrome}
-  />
+  >
+
+En posant $v_i = s_i - \texttt{'a'} + 1$, les empreintes directe $H_i$ et inversée $\widetilde{H}_i$ du préfixe $s[0..i]$ vérifient :
+
+$$
+H_i = (H_{i-1} \cdot b + v_i) \bmod m, \qquad \widetilde{H}_i = (\widetilde{H}_{i-1} + v_i \cdot b^i) \bmod m.
+$$
+
+  </LeetCode>
   <LeetCode
     slug="split-array-largest-sum"
     description="Découper un tableau en k tranches contiguës en minimisant la plus grande somme."
