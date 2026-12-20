@@ -58,37 +58,37 @@ import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 <LeetCodeTable>
   <LeetCode
     slug="balanced-binary-tree"
-    description="tester si un arbre binaire est équilibré en hauteur."
+    description="Tester si un arbre binaire est équilibré en hauteur."
     indication="Calculer la hauteur de chaque sous-arbre par parcours postfixe (avec hauteur -1 pour l'arbre vide) et renvoyer une valeur sentinelle dès qu'un déséquilibre apparaît."
     solution={BalancedBinaryTree}
   />
   <LeetCode
     slug="diameter-of-binary-tree"
-    description="longueur du plus long chemin entre deux nœuds d'un arbre binaire."
+    description="Longueur du plus long chemin entre deux nœuds d'un arbre binaire."
     indication="Calculer la hauteur de chaque sous-arbre par parcours postfixe et mettre à jour le plus long chemin passant par chaque nœud."
     solution={DiameterBinaryTree}
   />
   <LeetCode
     slug="find-champion-ii"
-    description="trouver l'unique sommet sans prédécesseur dans un graphe orienté acyclique."
+    description="Trouver l'unique sommet sans prédécesseur dans un graphe orienté acyclique."
     indication="Compter le degré entrant de chaque sommet et vérifier qu'un seul vaut 0."
     solution={FindChampion}
   />
   <LeetCode
     slug="last-stone-weight"
-    description="détruire deux à deux les deux plus lourdes pierres jusqu'à en laisser au plus une."
+    description="Détruire deux à deux les deux plus lourdes pierres jusqu'à en laisser au plus une."
     indication="Utiliser un tas binaire max pour extraire à chaque étape les deux plus grands poids et réinsérer leur différence."
     solution={LastStoneWeight}
   />
   <LeetCode
     slug="merge-two-sorted-lists"
-    description="fusionner deux listes chaînées triées."
+    description="Fusionner deux listes chaînées triées."
     indication="Par récursivité, comparer les têtes des deux listes et fusionner le reste."
     solution={MergeTwoLists}
   />
   <LeetCode
     slug="valid-parentheses"
-    description="vérifier qu'une chaîne de parenthèses, crochets et accolades est bien parenthésée."
+    description="Vérifier qu'une chaîne de parenthèses, crochets et accolades est bien parenthésée."
     indication="Utiliser une pile pour associer chaque symbole fermant au dernier symbole ouvrant encore ouvert (langage de Dyck)."
     solution={ValidParentheses}
   />
@@ -99,7 +99,7 @@ import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 <LeetCodeTable>
   <LeetCode
     slug="coin-change"
-    description="nombre minimal de pièces nécessaires pour former un montant donné."
+    description="Nombre minimal de pièces nécessaires pour former un montant donné."
     indication="Par programmation dynamique, calculer pour chaque montant de 0 à amount le nombre minimal de pièces nécessaires."
     solution={CoinChange}
   >
@@ -113,67 +113,67 @@ $$
   </LeetCode>
   <LeetCode
     slug="count-good-numbers"
-    description="compter les chaînes de n chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo 10^9 + 7)."
+    description="Compter les chaînes de n chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo 10^9 + 7)."
     indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire."
     solution={CountGoodNumbers}
   />
   <LeetCode
     slug="furthest-building-you-can-reach"
-    description="indice du plus lointain immeuble atteignable avec un stock de briques et d'échelles."
+    description="Indice du plus lointain immeuble atteignable avec un stock de briques et d'échelles."
     indication="Conserver dans un tas binaire min les montées franchies à l'échelle ; dès qu'il y en a plus que d'échelles disponibles, payer la plus petite montée en briques."
     solution={FurthestBuilding}
   />
   <LeetCode
     slug="keys-and-rooms"
-    description="déterminer si toutes les salles sont accessibles depuis la salle 0."
+    description="Déterminer si toutes les salles sont accessibles depuis la salle 0."
     indication="Lancer un parcours en profondeur depuis le sommet 0 et vérifier que tous les sommets ont été visités."
     solution={KeysAndRooms}
   />
   <LeetCode
     slug="koko-eating-bananas"
-    description="vitesse minimale pour manger tous les tas de bananes en au plus h heures."
+    description="Vitesse minimale pour manger tous les tas de bananes en au plus h heures."
     indication="Effectuer une dichotomie sur la vitesse v : la condition « finir en au plus h heures » est monotone en v."
     solution={KokoBananas}
   />
   <LeetCode
     slug="kth-largest-element-in-an-array"
-    description="trouver le k-ième plus grand élément d'un tableau non trié."
+    description="Trouver le k-ième plus grand élément d'un tableau non trié."
     indication="Appliquer la sélection rapide (partition en 3 zones autour d'un pivot, comme dans le tri rapide) pour ne descendre que d'un côté."
     solution={KthLargest}
   />
   <LeetCode
     slug="kth-smallest-element-in-a-bst"
-    description="trouver la k-ième plus petite valeur d'un arbre binaire de recherche."
+    description="Trouver la k-ième plus petite valeur d'un arbre binaire de recherche."
     indication="Effectuer un parcours infixe (qui visite les clés dans l'ordre croissant) et s'arrêter au k-ième nœud."
     solution={KthSmallestBST}
   />
   <LeetCode
     slug="longest-substring-without-repeating-characters"
-    description="taille d'un plus long facteur sans caractère répété."
+    description="Taille d'un plus long facteur sans caractère répété."
     indication="Utiliser la technique des deux pointeurs : maintenir une fenêtre s[debut..fin] sans doublon grâce à la dernière position vue de chaque caractère."
     solution={LongestSubstring}
   />
   <LeetCode
     slug="longest-palindromic-substring"
-    description="trouver un plus long facteur palindrome d'une chaîne."
+    description="Trouver un plus long facteur palindrome d'une chaîne."
     indication="Étendre un palindrome depuis chaque centre possible (de taille impaire ou paire)."
     solution={LongestPalindrome}
   />
   <LeetCode
     slug="lowest-common-ancestor-of-a-binary-tree"
-    description="plus proche ancêtre commun de deux nœuds dans un arbre binaire."
+    description="Plus proche ancêtre commun de deux nœuds dans un arbre binaire."
     indication="Rechercher récursivement p et q dans les deux sous-arbres : si chacun en contient un, la racine courante est l'ancêtre commun."
     solution={LowestCommonAncestor}
   />
   <LeetCode
     slug="max-area-of-island"
-    description="aire maximale d'une île dans une grille binaire."
+    description="Aire maximale d'une île dans une grille binaire."
     indication="Calculer la taille de chaque composante connexe par parcours en profondeur."
     solution={MaxAreaIsland}
   />
   <LeetCode
     slug="maximum-subarray"
-    description="somme maximale d'un sous-tableau contigu."
+    description="Somme maximale d'un sous-tableau contigu."
     indication="Par programmation dynamique, calculer pour chaque indice la somme maximale d'un sous-tableau se terminant à cet indice."
     solution={MaximumSubarray}
   >
@@ -187,7 +187,7 @@ $$
   </LeetCode>
   <LeetCode
     slug="minimum-path-sum"
-    description="chemin de coût minimal dans une grille."
+    description="Chemin de coût minimal dans une grille."
     indication="Par programmation dynamique, calculer de proche en proche le coût minimal pour atteindre chaque case depuis le coin supérieur gauche."
     solution={MinPathSum}
   >
@@ -203,44 +203,44 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
   </LeetCode>
   <LeetCode
     slug="number-of-islands"
-    description="compter le nombre d'îles dans une grille binaire."
+    description="Compter le nombre d'îles dans une grille binaire."
     indication="Compter les composantes connexes en lançant un parcours en profondeur depuis chaque case terre non visitée."
     solution={NumberOfIslands}
   />
   <LeetCode
     slug="possible-bipartition"
-    description="déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
+    description="Déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
     indication="Tester si le graphe est biparti par 2-coloration en parcours en profondeur sur chaque composante connexe."
     solution={PossibleBipartition}
   />
   <LeetCode
     slug="powx-n"
     title="Pow(x, n)"
-    description="calculer x puissance n pour un entier relatif n."
+    description="Calculer x puissance n pour un entier relatif n."
     indication="Utiliser l'exponentiation rapide en passant l'exposant en long long pour gérer n = INT_MIN sans débordement."
     solution={PowXN}
   />
   <LeetCode
     slug="search-in-rotated-sorted-array"
-    description="rechercher un élément dans un tableau trié ayant subi une rotation."
+    description="Rechercher un élément dans un tableau trié ayant subi une rotation."
     indication="Par dichotomie, déterminer laquelle des deux moitiés est triée pour savoir où poursuivre la recherche."
     solution={SearchRotated}
   />
   <LeetCode
     slug="shortest-path-in-binary-matrix"
-    description="longueur d'un plus court chemin en 8 directions dans une grille binaire."
+    description="Longueur d'un plus court chemin en 8 directions dans une grille binaire."
     indication="Lancer un parcours en largeur depuis le coin supérieur gauche en stockant la distance dans la grille."
     solution={ShortestPathBinary}
   />
   <LeetCode
     slug="sort-colors"
-    description="trier en place un tableau contenant uniquement 0, 1 et 2 en un seul passage."
+    description="Trier en place un tableau contenant uniquement 0, 1 et 2 en un seul passage."
     indication="Appliquer l'algorithme du drapeau hollandais : maintenir trois zones [0..i-1] de 0, [i..j-1] de 1 et [r+1..n-1] de 2."
     solution={SortColors}
   />
   <LeetCode
     slug="validate-binary-search-tree"
-    description="vérifier qu'un arbre binaire est un arbre binaire de recherche."
+    description="Vérifier qu'un arbre binaire est un arbre binaire de recherche."
     indication="Parcourir l'arbre en transmettant l'intervalle ouvert ]min, max[ dans lequel doivent se trouver toutes les clés du sous-arbre courant."
     solution={ValidateBST}
   />
@@ -251,55 +251,55 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
 <LeetCodeTable>
   <LeetCode
     slug="binary-tree-maximum-path-sum"
-    description="somme maximale d'un chemin quelconque dans un arbre binaire."
+    description="Somme maximale d'un chemin quelconque dans un arbre binaire."
     indication="Par parcours postfixe, calculer le gain maximal d'une branche descendant depuis chaque nœud (tronqué à 0) et mettre à jour le meilleur chemin passant par ce nœud."
     solution={BinaryTreeMaxPath}
   />
   <LeetCode
     slug="find-edges-in-shortest-paths"
-    description="identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
+    description="Identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
     indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis 0 et depuis n - 1, puis tester chaque arête dans les deux sens."
     solution={FindEdges}
   />
   <LeetCode
     slug="median-of-two-sorted-arrays"
-    description="trouver la médiane de deux tableaux triés en temps logarithmique."
+    description="Trouver la médiane de deux tableaux triés en temps logarithmique."
     indication="Faire une dichotomie sur le nombre d'éléments pris dans le plus petit tableau afin d'équilibrer les deux moitiés."
     solution={MedianTwoArrays}
   />
   <LeetCode
     slug="merge-k-sorted-lists"
-    description="fusionner k listes chaînées triées."
+    description="Fusionner k listes chaînées triées."
     indication="Par diviser pour régner, couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux résultats."
     solution={MergeKLists}
   />
   <LeetCode
     slug="reverse-pairs"
-    description="compter les couples (i, j) tels que i < j et nums[i] > 2 * nums[j]."
+    description="Compter les couples (i, j) tels que i < j et nums[i] > 2 * nums[j]."
     indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner."
     solution={ReversePairs}
   />
   <LeetCode
     slug="shortest-cycle-in-a-graph"
-    description="longueur d'un plus court cycle dans un graphe non orienté."
+    description="Longueur d'un plus court cycle dans un graphe non orienté."
     indication="Lancer un parcours en largeur depuis chaque sommet ; une arête vers un sommet déjà atteint autre que le parent ferme un cycle."
     solution={ShortestCycle}
   />
   <LeetCode
     slug="shortest-palindrome"
-    description="plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
+    description="Plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
     indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée."
     solution={ShortestPalindrome}
   />
   <LeetCode
     slug="split-array-largest-sum"
-    description="découper un tableau en k tranches contiguës en minimisant la plus grande somme."
+    description="Découper un tableau en k tranches contiguës en minimisant la plus grande somme."
     indication="Effectuer une dichotomie sur la somme maximale autorisée et tester gloutonnement si k tranches suffisent."
     solution={SplitArrayLargest}
   />
   <LeetCode
     slug="trapping-rain-water"
-    description="quantité d'eau retenue par un relief en barres."
+    description="Quantité d'eau retenue par un relief en barres."
     indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
     solution={TrappingRainWater}
   >
@@ -320,7 +320,7 @@ $$
 <LeetCodeTable>
   <LeetCode
     slug="best-time-to-buy-and-sell-stock-with-cooldown"
-    description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
+    description="Profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
     indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
     solution={BestTimeCooldown}
   >
@@ -339,13 +339,13 @@ $$
   </LeetCode>
   <LeetCode
     slug="flower-planting-with-no-adjacent"
-    description="colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
+    description="Colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
     indication="Appliquer une coloration gloutonne (cas facile de 4-COLOR) : chaque sommet ayant au plus 3 voisins, au moins une des 4 couleurs reste disponible."
     solution={FlowerPlanting}
   />
   <LeetCode
     slug="partition-equal-subset-sum"
-    description="déterminer si un tableau d'entiers peut être partagé en deux parties de même somme."
+    description="Déterminer si un tableau d'entiers peut être partagé en deux parties de même somme."
     indication="Problème PARTITION (NP-complet) : décider par programmation dynamique pseudo-polynomiale si la moitié de la somme totale est atteignable."
     solution={PartitionEqual}
   >
@@ -364,25 +364,25 @@ $$
 <LeetCodeTable>
   <LeetCode
     slug="cracking-the-safe"
-    description="construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
+    description="Construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
     indication="Modéliser par un graphe de de Bruijn (sommets : mots de taille n - 1, arêtes : mots de taille n) et construire un cycle eulérien par l'algorithme de Hierholzer."
     solution={CrackingSafe}
   />
   <LeetCode
     slug="number-of-squareful-arrays"
-    description="compter les permutations d'un tableau dont chaque paire adjacente a pour somme un carré parfait."
+    description="Compter les permutations d'un tableau dont chaque paire adjacente a pour somme un carré parfait."
     indication="Compter les chemins hamiltoniens du graphe de compatibilité par retour sur trace, après tri pour éviter les permutations dupliquées."
     solution={SquarefulArrays}
   />
   <LeetCode
     slug="parsing-a-boolean-expression"
-    description="évaluer une formule booléenne en notation préfixée."
+    description="Évaluer une formule booléenne en notation préfixée."
     indication="Analyser la grammaire non-contextuelle par descente récursive en faisant avancer un indice dans la chaîne."
     solution={ParsingBoolExpr}
   />
   <LeetCode
     slug="regular-expression-matching"
-    description="tester si un mot est reconnu par une expression régulière avec les symboles . et *."
+    description="Tester si un mot est reconnu par une expression régulière avec les symboles . et *."
     indication="Utiliser la programmation dynamique sur les préfixes du mot et du motif (équivalent à simuler un automate non déterministe)."
     solution={RegexMatching}
   >
@@ -401,7 +401,7 @@ avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \text
   </LeetCode>
   <LeetCode
     slug="valid-number"
-    description="déterminer si une chaîne représente un nombre décimal ou scientifique valide."
+    description="Déterminer si une chaîne représente un nombre décimal ou scientifique valide."
     indication="Construire un automate fini déterministe explicite (table de transitions selon la classe du caractère : signe, chiffre, point, exposant)."
     solution={ValidNumber}
   />
@@ -414,13 +414,13 @@ avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \text
 <LeetCodeTable>
   <LeetCode
     slug="min-cost-to-connect-all-points"
-    description="coût minimal pour relier un ensemble de points du plan."
+    description="Coût minimal pour relier un ensemble de points du plan."
     indication="Chercher un arbre couvrant de poids minimal par l'algorithme de Kruskal (tri des arêtes et structure Union-Find)."
     solution={MinCost}
   />
   <LeetCode
     slug="satisfiability-of-equality-equations"
-    description="décider si un système d'égalités et d'inégalités entre variables est satisfiable."
+    description="Décider si un système d'égalités et d'inégalités entre variables est satisfiable."
     indication="Regrouper les variables égales avec une structure Union-Find, puis vérifier qu'aucune inégalité ne relie deux variables d'une même classe."
     solution={SatisfiabilityEquations}
   />
