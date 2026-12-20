@@ -4,7 +4,7 @@ hide_title: true
 title: "Exercices LeetCode"
 ---
 
-import CodeBlock from "@theme/CodeBlock";
+import { LeetCode, LeetCodeTable } from "@site/src/components/LeetCode";
 import BalancedBinaryTree from "!!raw-loader!./leetcode/balanced_binary_tree.c";
 import DiameterBinaryTree from "!!raw-loader!./leetcode/diameter_of_binary_tree.c";
 import FindChampion from "!!raw-loader!./leetcode/find_champion_ii.c";
@@ -51,35 +51,11 @@ import SplitArrayLargest from "!!raw-loader!./leetcode/split_array_largest_sum.c
 import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
 import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 
-export function LeetCode({ slug, title, description, indication, solution, children }) {
-  const label =
-    title ??
-    slug
-      .split("-")
-      .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
-      .join(" ");
-  return (
-    <li>
-      <a href={`https://leetcode.com/problems/${slug}/`}>{label}</a>
-      {description ? ` : ${description}` : null}
-      <details>
-        <summary>Indication</summary>
-        {indication}
-      </details>
-      <details>
-        <summary>Solution</summary>
-        {children}
-        <CodeBlock language="c">{solution}</CodeBlock>
-      </details>
-    </li>
-  );
-}
-
 ## MP2I
 
 ### Facile
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="balanced-binary-tree"
     description="tester si un arbre binaire est équilibré en hauteur."
@@ -116,11 +92,11 @@ export function LeetCode({ slug, title, description, indication, solution, child
     indication="Utiliser une pile pour associer chaque symbole fermant au dernier symbole ouvrant encore ouvert (langage de Dyck)."
     solution={ValidParentheses}
   />
-</ul>
+</LeetCodeTable>
 
 ### Moyen
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="coin-change"
     description="nombre minimal de pièces nécessaires pour former un montant donné."
@@ -268,11 +244,11 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
     indication="Parcourir l'arbre en transmettant l'intervalle ouvert ]min, max[ dans lequel doivent se trouver toutes les clés du sous-arbre courant."
     solution={ValidateBST}
   />
-</ul>
+</LeetCodeTable>
 
 ### Difficile
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="binary-tree-maximum-path-sum"
     description="somme maximale d'un chemin quelconque dans un arbre binaire."
@@ -335,13 +311,13 @@ m_g(i) = \max\bigl(m_g(i - 1),\; h_i\bigr), \qquad m_d(i) = \max\bigl(m_d(i + 1)
 $$
 
   </LeetCode>
-</ul>
+</LeetCodeTable>
 
 ## MPI — 1er semestre
 
 ### Moyen
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="best-time-to-buy-and-sell-stock-with-cooldown"
     description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
@@ -381,11 +357,11 @@ d(0, s) = (s = 0), \qquad d(i, s) = d(i - 1, s) \lor \bigl(s \ge t_{i-1} \land d
 $$
 
   </LeetCode>
-</ul>
+</LeetCodeTable>
 
 ### Difficile
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="cracking-the-safe"
     description="construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
@@ -429,13 +405,13 @@ avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \text
     indication="Construire un automate fini déterministe explicite (table de transitions selon la classe du caractère : signe, chiffre, point, exposant)."
     solution={ValidNumber}
   />
-</ul>
+</LeetCodeTable>
 
 ## MPI — 2e semestre
 
 ### Moyen
 
-<ul>
+<LeetCodeTable>
   <LeetCode
     slug="min-cost-to-connect-all-points"
     description="coût minimal pour relier un ensemble de points du plan."
@@ -448,4 +424,4 @@ avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \text
     indication="Regrouper les variables égales avec une structure Union-Find, puis vérifier qu'aucune inégalité ne relie deux variables d'une même classe."
     solution={SatisfiabilityEquations}
   />
-</ul>
+</LeetCodeTable>
