@@ -1,31 +1,54 @@
-#include <limits.h>
-#include <stdbool.h>
 #include <stdlib.h>
 
+typedef struct {
+    int u;
+    int v;
+    int poids;
+} arete;
+
+static int comparer(const void *a, const void *b) {
+    const arete *e1 = a;
+    const arete *e2 = b;
+    return e1->poids - e2->poids;
+}
+
+static int trouver(int *parent, int x) {
+    if (parent[x] != x)
+        parent[x] = trouver(parent, parent[x]);
+    return parent[x];
+}
+
 int minCostConnectPoints(int **points, int pointsSize, int *pointsColSize) {
-    (void)pointsColSize;
-    int *distance = malloc(pointsSize * sizeof(int));
-    bool *choisi = calloc(pointsSize, sizeof(bool));
-    if (distance == NULL || choisi == NULL)
-        abort();
-    for (int i = 0; i < pointsSize; i++)
-        distance[i] = INT_MAX;
-    distance[0] = 0;
-    int cout = 0;
+    int m = pointsSize * (pointsSize - 1) / 2;
+    arete *aretes = malloc((m > 0 ? m : 1) * sizeof(arete));
+    int k = 0;
     for (int i = 0; i < pointsSize; i++) {
-        int u = -1;
-        for (int v = 0; v < pointsSize; v++)
-            if (!choisi[v] && (u == -1 || distance[v] < distance[u]))
-                u = v;
-        choisi[u] = true;
-        cout += distance[u];
-        for (int v = 0; v < pointsSize; v++) {
-            int d = abs(points[u][0] - points[v][0]) + abs(points[u][1] - points[v][1]);
-            if (!choisi[v] && d < distance[v])
-                distance[v] = d;
+        for (int j = i + 1; j < pointsSize; j++) {
+            aretes[k].u = i;
+            aretes[k].v = j;
+            aretes[k].poids = abs(points[i][0] - points[j][0]) +
+                              abs(points[i][1] - points[j][1]);
+            k++;
         }
     }
-    free(distance);
-    free(choisi);
+    qsort(aretes, m, sizeof(arete), comparer);
+
+    int *parent = malloc(pointsSize * sizeof(int));
+    for (int i = 0; i < pointsSize; i++)
+        parent[i] = i;
+
+    int cout = 0;
+    int choisies = 0;
+    for (int i = 0; i < m && choisies < pointsSize - 1; i++) {
+        int ru = trouver(parent, aretes[i].u);
+        int rv = trouver(parent, aretes[i].v);
+        if (ru != rv) {
+            parent[ru] = rv;
+            cout += aretes[i].poids;
+            choisies++;
+        }
+    }
+    free(aretes);
+    free(parent);
     return cout;
 }

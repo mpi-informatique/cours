@@ -1,23 +1,33 @@
+#include <stdlib.h>
+
+static int min(int a, int b) {
+    return a < b ? a : b;
+}
+
+static int max(int a, int b) {
+    return a > b ? a : b;
+}
+
 int trap(int *height, int heightSize) {
-    int gauche = 0;
-    int droite = heightSize - 1;
-    int max_gauche = 0;
-    int max_droite = 0;
+    if (heightSize == 0)
+        return 0;
+
+    int *max_gauche = malloc(heightSize * sizeof(int));
+    int *max_droite = malloc(heightSize * sizeof(int));
+
+    max_gauche[0] = height[0];
+    for (int i = 1; i < heightSize; i++)
+        max_gauche[i] = max(max_gauche[i - 1], height[i]);
+
+    max_droite[heightSize - 1] = height[heightSize - 1];
+    for (int i = heightSize - 2; i >= 0; i--)
+        max_droite[i] = max(max_droite[i + 1], height[i]);
+
     int eau = 0;
+    for (int i = 0; i < heightSize; i++)
+        eau += min(max_gauche[i], max_droite[i]) - height[i];
 
-    while (gauche <= droite) {
-        if (height[gauche] <= height[droite]) {
-            if (height[gauche] > max_gauche)
-                max_gauche = height[gauche];
-            eau += max_gauche - height[gauche];
-            gauche++;
-        } else {
-            if (height[droite] > max_droite)
-                max_droite = height[droite];
-            eau += max_droite - height[droite];
-            droite--;
-        }
-    }
-
+    free(max_gauche);
+    free(max_droite);
     return eau;
 }

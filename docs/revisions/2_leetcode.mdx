@@ -20,7 +20,7 @@ import ShortestCycle from "!!raw-loader!./leetcode/shortest_cycle_in_a_graph.c";
 import ShortestPalindrome from "!!raw-loader!./leetcode/shortest_palindrome.c";
 import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
 
-export function LeetCode({ slug, indication, solution }) {
+export function LeetCode({ slug, description, indication, solution }) {
   return (
     <li>
       <a href={`https://leetcode.com/problems/${slug}/`}>
@@ -29,6 +29,7 @@ export function LeetCode({ slug, indication, solution }) {
           .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
           .join(" ")}
       </a>
+      {description ? ` : ${description}` : null}
       <details>
         <summary>Indication</summary>
         {indication}
@@ -46,12 +47,14 @@ export function LeetCode({ slug, indication, solution }) {
 <ul>
   <LeetCode
     slug="find-champion-ii"
-    indication="Chercher s'il existe un unique sommet de degré entrant nul."
+    description="trouver l'unique sommet sans prédécesseur dans un graphe orienté acyclique (degrés)."
+    indication="Compter le degré entrant de chaque sommet et vérifier qu'un seul vaut 0."
     solution={FindChampion}
   />
   <LeetCode
     slug="merge-two-sorted-lists"
-    indication="Comparer les premières valeurs des deux listes et construire la liste fusionnée."
+    description="fusionner deux listes chaînées triées (listes chaînées, récursivité)."
+    indication="Comparer les têtes des deux listes et fusionner récursivement le reste."
     solution={MergeTwoLists}
   />
 </ul>
@@ -61,37 +64,44 @@ export function LeetCode({ slug, indication, solution }) {
 <ul>
   <LeetCode
     slug="longest-substring-without-repeating-characters"
-    indication="Maintenir une fenêtre sans doublon et la dernière position de chaque caractère."
+    description="plus long facteur sans caractère répété dans une chaîne (tableaux, balayage)."
+    indication="Maintenir un intervalle sans doublon en mémorisant la dernière position de chaque caractère."
     solution={LongestSubstring}
   />
   <LeetCode
     slug="longest-palindromic-substring"
-    indication="Chercher le plus long palindrome autour de chaque centre possible."
+    description="plus long facteur palindrome d'une chaîne (chaînes de caractères)."
+    indication="Étendre un palindrome depuis chaque centre possible (de taille impaire ou paire)."
     solution={LongestPalindrome}
   />
   <LeetCode
     slug="maximum-subarray"
-    indication="Parcourir le tableau en conservant la somme maximale d'un sous-tableau se terminant à chaque indice."
+    description="somme maximale d'un sous-tableau contigu (programmation dynamique)."
+    indication="Calculer pour chaque indice la somme maximale d'un sous-tableau se terminant à cet indice."
     solution={MaximumSubarray}
   />
   <LeetCode
     slug="minimum-path-sum"
-    indication="Calculer par programmation dynamique le coût minimal pour atteindre chaque case depuis la première."
+    description="chemin de coût minimal dans une grille (programmation dynamique)."
+    indication="Calculer de proche en proche le coût minimal pour atteindre chaque case depuis le coin supérieur gauche."
     solution={MinPathSum}
   />
   <LeetCode
     slug="min-cost-to-connect-all-points"
-    indication="Chercher un arbre couvrant de poids minimal pour le graphe complet des points."
+    description="arbre couvrant de poids minimal pour un ensemble de points (Kruskal, Union-Find)."
+    indication="Trier toutes les arêtes par poids croissant et appliquer l'algorithme de Kruskal avec une structure Union-Find."
     solution={MinCost}
   />
   <LeetCode
     slug="number-of-islands"
-    indication="Compter les composantes connexes par des parcours de la grille."
+    description="compter les composantes connexes dans une grille (parcours en profondeur)."
+    indication="Lancer un parcours en profondeur depuis chaque case terre non visitée pour marquer toute son île."
     solution={NumberOfIslands}
   />
   <LeetCode
     slug="possible-bipartition"
-    indication="Colorier chaque composante connexe avec deux couleurs."
+    description="tester si un graphe non orienté est biparti (parcours en profondeur, 2-coloration)."
+    indication="Colorier chaque composante connexe avec deux couleurs par parcours en profondeur et vérifier l'absence de conflit."
     solution={PossibleBipartition}
   />
 </ul>
@@ -101,27 +111,32 @@ export function LeetCode({ slug, indication, solution }) {
 <ul>
   <LeetCode
     slug="find-edges-in-shortest-paths"
-    indication="Calculer les distances depuis les deux extrémités, puis tester chaque arête dans les deux sens."
+    description="arêtes appartenant à un plus court chemin dans un graphe pondéré (Dijkstra, file de priorité)."
+    indication="Lancer l'algorithme de Dijkstra depuis 0 et depuis n - 1, puis tester pour chaque arête si elle réalise la distance minimale."
     solution={FindEdges}
   />
   <LeetCode
     slug="merge-k-sorted-lists"
-    indication="Fusionner récursivement les deux moitiés des listes, puis fusionner les deux résultats."
+    description="fusionner k listes chaînées triées (diviser pour régner)."
+    indication="Couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux listes obtenues."
     solution={MergeKLists}
   />
   <LeetCode
     slug="shortest-cycle-in-a-graph"
-    indication="Lancer un parcours en largeur depuis chaque sommet et chercher les arêtes qui ferment un cycle."
+    description="longueur d'un plus court cycle dans un graphe non orienté (parcours en largeur)."
+    indication="Lancer un parcours en largeur depuis chaque sommet ; une arête vers un sommet déjà visité autre que le parent ferme un cycle."
     solution={ShortestCycle}
   />
   <LeetCode
     slug="shortest-palindrome"
-    indication="Chercher le plus long préfixe palindrome à l'aide des bords d'un mot."
+    description="plus court palindrome obtenu en ajoutant des lettres au début (Rabin-Karp, hachage déroulant)."
+    indication="Trouver le plus long préfixe palindrome en comparant son empreinte directe et inversée par hachage déroulant (Rabin-Karp)."
     solution={ShortestPalindrome}
   />
   <LeetCode
     slug="trapping-rain-water"
-    indication="Pour chaque position, considérer les hauteurs maximales à gauche et à droite."
+    description="quantité d'eau retenue par un relief en barres (précalcul préfixe/suffixe)."
+    indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
     solution={TrappingRainWater}
   />
 </ul>

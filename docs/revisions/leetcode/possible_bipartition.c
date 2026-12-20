@@ -1,43 +1,58 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-bool possibleBipartition(int n, int **dislikes, int dislikesSize, int *dislikesColSize) {
-    (void)dislikesColSize;
-    int taille = n + 1;
-    bool *g = calloc((size_t)taille * taille, sizeof(bool));
-    int *couleur = calloc(taille, sizeof(int));
-    int *file = malloc(taille * sizeof(int));
-    if (g == NULL || couleur == NULL || file == NULL)
-        abort();
-    for (int i = 0; i < dislikesSize; i++) {
-        int u = dislikes[i][0], v = dislikes[i][1];
-        g[u * taille + v] = g[v * taille + u] = true;
+typedef struct voisin {
+    int sommet;
+    struct voisin *suivant;
+} voisin;
+
+static void ajouter_voisin(voisin **adj, int u, int v) {
+    voisin *m = malloc(sizeof(voisin));
+    m->sommet = v;
+    m->suivant = adj[u];
+    adj[u] = m;
+}
+
+static bool colorier(voisin **adj, int *couleur, int u, int c) {
+    couleur[u] = c;
+    for (voisin *v = adj[u]; v != NULL; v = v->suivant) {
+        if (couleur[v->sommet] == c)
+            return false;
+        if (couleur[v->sommet] == 0 && !colorier(adj, couleur, v->sommet, -c))
+            return false;
     }
+    return true;
+}
+
+bool possibleBipartition(int n, int **dislikes, int dislikesSize, int *dislikesColSize) {
+    voisin **adj = malloc((n + 1) * sizeof(voisin *));
+    int *couleur = malloc((n + 1) * sizeof(int));
+    for (int i = 1; i <= n; i++) {
+        adj[i] = NULL;
+        couleur[i] = 0;
+    }
+    for (int i = 0; i < dislikesSize; i++) {
+        int u = dislikes[i][0];
+        int v = dislikes[i][1];
+        ajouter_voisin(adj, u, v);
+        ajouter_voisin(adj, v, u);
+    }
+
     bool possible = true;
     for (int s = 1; s <= n && possible; s++) {
-        if (couleur[s] != 0)
-            continue;
-        int debut = 0, fin = 0;
-        file[fin++] = s;
-        couleur[s] = 1;
-        while (debut < fin && possible) {
-            int u = file[debut++];
-            for (int v = 1; v <= n; v++) {
-                if (!g[u * taille + v])
-                    continue;
-                if (couleur[v] == couleur[u]) {
-                    possible = false;
-                    break;
-                }
-                if (couleur[v] == 0) {
-                    couleur[v] = -couleur[u];
-                    file[fin++] = v;
-                }
-            }
+        if (couleur[s] == 0 && !colorier(adj, couleur, s, 1))
+            possible = false;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        voisin *m = adj[i];
+        while (m != NULL) {
+            voisin *suiv = m->suivant;
+            free(m);
+            m = suiv;
         }
     }
-    free(g);
+    free(adj);
     free(couleur);
-    free(file);
     return possible;
 }

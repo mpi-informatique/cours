@@ -1,26 +1,29 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *longestPalindrome(char *s) {
-    int n = (int)strlen(s);
-    int debut = 0;
-    int longueur = 0;
-    for (int centre = 0; centre < 2 * n - 1; centre++) {
-        int i = centre / 2;
-        int j = i + centre % 2;
-        while (i >= 0 && j < n && s[i] == s[j]) {
-            if (j - i + 1 > longueur) {
-                debut = i;
-                longueur = j - i + 1;
-            }
-            i--;
-            j++;
+static void etendre(char *s, int n, int i, int j, int *debut, int *taille) {
+    while (i >= 0 && j < n && s[i] == s[j]) {
+        if (j - i + 1 > *taille) {
+            *debut = i;
+            *taille = j - i + 1;
         }
+        i--;
+        j++;
     }
-    char *resultat = malloc((size_t)longueur + 1);
-    if (resultat == NULL)
-        abort();
-    memcpy(resultat, s + debut, (size_t)longueur);
-    resultat[longueur] = '\0';
+}
+
+char *longestPalindrome(char *s) {
+    int n = strlen(s);
+    int debut = 0;
+    int taille = 0;
+    for (int c = 0; c < n; c++) {
+        etendre(s, n, c, c, &debut, &taille);
+        etendre(s, n, c, c + 1, &debut, &taille);
+    }
+
+    char *resultat = malloc((taille + 1) * sizeof(char));
+    for (int k = 0; k < taille; k++)
+        resultat[k] = s[debut + k];
+    resultat[taille] = '\0';
     return resultat;
 }

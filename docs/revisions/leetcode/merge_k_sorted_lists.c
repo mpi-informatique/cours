@@ -2,20 +2,16 @@
 
 /* La structure ListNode est fournie par LeetCode. */
 static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
-    struct ListNode tete = {0, NULL};
-    struct ListNode *fin = &tete;
-    while (a != NULL && b != NULL) {
-        if (a->val <= b->val) {
-            fin->next = a;
-            a = a->next;
-        } else {
-            fin->next = b;
-            b = b->next;
-        }
-        fin = fin->next;
+    if (a == NULL)
+        return b;
+    if (b == NULL)
+        return a;
+    if (a->val <= b->val) {
+        a->next = fusion(a->next, b);
+        return a;
     }
-    fin->next = a != NULL ? a : b;
-    return tete.next;
+    b->next = fusion(a, b->next);
+    return b;
 }
 
 static struct ListNode *fusion_intervalle(struct ListNode **lists, int debut, int fin) {
@@ -23,8 +19,10 @@ static struct ListNode *fusion_intervalle(struct ListNode **lists, int debut, in
         return NULL;
     if (debut + 1 == fin)
         return lists[debut];
-    int milieu = debut + (fin - debut) / 2;
-    return fusion(fusion_intervalle(lists, debut, milieu), fusion_intervalle(lists, milieu, fin));
+    int milieu = (debut + fin) / 2;
+    struct ListNode *gauche = fusion_intervalle(lists, debut, milieu);
+    struct ListNode *droite = fusion_intervalle(lists, milieu, fin);
+    return fusion(gauche, droite);
 }
 
 struct ListNode *mergeKLists(struct ListNode **lists, int listsSize) {

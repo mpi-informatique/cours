@@ -1,12 +1,12 @@
 #include <stdlib.h>
 
 int findChampion(int n, int **edges, int edgesSize, int *edgesColSize) {
-    (void)edgesColSize;
-    int *entrant = calloc(n, sizeof(int));
-    if (entrant == NULL)
-        abort();
+    int *entrant = malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++)
+        entrant[i] = 0;
     for (int i = 0; i < edgesSize; i++)
         entrant[edges[i][1]]++;
+
     int champion = -1;
     for (int i = 0; i < n; i++) {
         if (entrant[i] == 0) {

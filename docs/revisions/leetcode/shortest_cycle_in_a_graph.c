@@ -1,42 +1,46 @@
 #include <limits.h>
 #include <stdlib.h>
 
+typedef struct voisin {
+    int sommet;
+    struct voisin *suivant;
+} voisin;
+
+static void ajouter_voisin(voisin **adj, int u, int v) {
+    voisin *m = malloc(sizeof(voisin));
+    m->sommet = v;
+    m->suivant = adj[u];
+    adj[u] = m;
+}
+
 int findShortestCycle(int n, int **edges, int edgesSize, int *edgesColSize) {
-    (void)edgesColSize;
-    int *tete = malloc(n * sizeof(int));
-    size_t capacite = edgesSize > 0 ? 2 * (size_t)edgesSize : 1;
-    int *voisin = malloc(capacite * sizeof(int));
-    int *suivant = malloc(capacite * sizeof(int));
+    voisin **adj = malloc(n * sizeof(voisin *));
+    for (int i = 0; i < n; i++)
+        adj[i] = NULL;
+    for (int i = 0; i < edgesSize; i++) {
+        ajouter_voisin(adj, edges[i][0], edges[i][1]);
+        ajouter_voisin(adj, edges[i][1], edges[i][0]);
+    }
+
     int *distance = malloc(n * sizeof(int));
     int *parent = malloc(n * sizeof(int));
     int *file = malloc(n * sizeof(int));
-    if (tete == NULL || voisin == NULL || suivant == NULL || distance == NULL ||
-        parent == NULL || file == NULL)
-        abort();
-    for (int i = 0; i < n; i++)
-        tete[i] = -1;
-    for (int i = 0; i < edgesSize; i++) {
-        int u = edges[i][0], v = edges[i][1];
-        voisin[2 * i] = v;
-        suivant[2 * i] = tete[u];
-        tete[u] = 2 * i;
-        voisin[2 * i + 1] = u;
-        suivant[2 * i + 1] = tete[v];
-        tete[v] = 2 * i + 1;
-    }
     int resultat = INT_MAX;
+
     for (int s = 0; s < n; s++) {
         for (int i = 0; i < n; i++) {
             distance[i] = -1;
             parent[i] = -1;
         }
-        int debut = 0, fin = 0;
+        int debut = 0;
+        int fin = 0;
         file[fin++] = s;
         distance[s] = 0;
+
         while (debut < fin) {
             int u = file[debut++];
-            for (int a = tete[u]; a != -1; a = suivant[a]) {
-                int v = voisin[a];
+            for (voisin *m = adj[u]; m != NULL; m = m->suivant) {
+                int v = m->sommet;
                 if (distance[v] == -1) {
                     distance[v] = distance[u] + 1;
                     parent[v] = u;
@@ -49,9 +53,16 @@ int findShortestCycle(int n, int **edges, int edgesSize, int *edgesColSize) {
             }
         }
     }
-    free(tete);
-    free(voisin);
-    free(suivant);
+
+    for (int i = 0; i < n; i++) {
+        voisin *m = adj[i];
+        while (m != NULL) {
+            voisin *suiv = m->suivant;
+            free(m);
+            m = suiv;
+        }
+    }
+    free(adj);
     free(distance);
     free(parent);
     free(file);
