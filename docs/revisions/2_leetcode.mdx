@@ -10,8 +10,11 @@ import MergeTwoLists from "!!raw-loader!./leetcode/merge_two_sorted_lists.c";
 import ValidParentheses from "!!raw-loader!./leetcode/valid_parentheses.c";
 import BestTimeCooldown from "!!raw-loader!./leetcode/best_time_to_buy_and_sell_stock_with_cooldown.c";
 import CoinChange from "!!raw-loader!./leetcode/coin_change.c";
+import CountGoodNumbers from "!!raw-loader!./leetcode/count_good_numbers.c";
 import FlowerPlanting from "!!raw-loader!./leetcode/flower_planting_with_no_adjacent.c";
 import KeysAndRooms from "!!raw-loader!./leetcode/keys_and_rooms.c";
+import KokoBananas from "!!raw-loader!./leetcode/koko_eating_bananas.c";
+import KthLargest from "!!raw-loader!./leetcode/kth_largest_element_in_an_array.c";
 import LongestSubstring from "!!raw-loader!./leetcode/longest_substring_without_repeating_characters.c";
 import LongestPalindrome from "!!raw-loader!./leetcode/longest_palindromic_substring.c";
 import MaxAreaIsland from "!!raw-loader!./leetcode/max_area_of_island.c";
@@ -21,28 +24,35 @@ import MinCost from "!!raw-loader!./leetcode/min_cost_to_connect_all_points.c";
 import NumberOfIslands from "!!raw-loader!./leetcode/number_of_islands.c";
 import PartitionEqual from "!!raw-loader!./leetcode/partition_equal_subset_sum.c";
 import PossibleBipartition from "!!raw-loader!./leetcode/possible_bipartition.c";
+import PowXN from "!!raw-loader!./leetcode/powx_n.c";
 import SatisfiabilityEquations from "!!raw-loader!./leetcode/satisfiability_of_equality_equations.c";
+import SearchRotated from "!!raw-loader!./leetcode/search_in_rotated_sorted_array.c";
 import ShortestPathBinary from "!!raw-loader!./leetcode/shortest_path_in_binary_matrix.c";
+import SortColors from "!!raw-loader!./leetcode/sort_colors.c";
 import CrackingSafe from "!!raw-loader!./leetcode/cracking_the_safe.c";
 import FindEdges from "!!raw-loader!./leetcode/find_edges_in_shortest_paths.c";
+import MedianTwoArrays from "!!raw-loader!./leetcode/median_of_two_sorted_arrays.c";
 import MergeKLists from "!!raw-loader!./leetcode/merge_k_sorted_lists.c";
 import SquarefulArrays from "!!raw-loader!./leetcode/number_of_squareful_arrays.c";
 import ParsingBoolExpr from "!!raw-loader!./leetcode/parsing_a_boolean_expression.c";
 import RegexMatching from "!!raw-loader!./leetcode/regular_expression_matching.c";
+import ReversePairs from "!!raw-loader!./leetcode/reverse_pairs.c";
 import ShortestCycle from "!!raw-loader!./leetcode/shortest_cycle_in_a_graph.c";
 import ShortestPalindrome from "!!raw-loader!./leetcode/shortest_palindrome.c";
+import SplitArrayLargest from "!!raw-loader!./leetcode/split_array_largest_sum.c";
 import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
 import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 
-export function LeetCode({ slug, description, indication, solution, children }) {
+export function LeetCode({ slug, title, description, indication, solution, children }) {
+  const label =
+    title ??
+    slug
+      .split("-")
+      .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
+      .join(" ");
   return (
     <li>
-      <a href={`https://leetcode.com/problems/${slug}/`}>
-        {slug
-          .split("-")
-          .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
-          .join(" ")}
-      </a>
+      <a href={`https://leetcode.com/problems/${slug}/`}>{label}</a>
       {description ? ` : ${description}` : null}
       <details>
         <summary>Indication</summary>
@@ -57,7 +67,9 @@ export function LeetCode({ slug, description, indication, solution, children }) 
   );
 }
 
-## Facile
+## MP2I
+
+### Facile
 
 <ul>
   <LeetCode
@@ -80,28 +92,9 @@ export function LeetCode({ slug, description, indication, solution, children }) 
   />
 </ul>
 
-## Moyen
+### Moyen
 
 <ul>
-  <LeetCode
-    slug="best-time-to-buy-and-sell-stock-with-cooldown"
-    description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
-    indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
-    solution={BestTimeCooldown}
-  >
-
-On note $R_i$, $D_i$ et $V_i$ les profits maximaux au jour $i$ (de prix $p_i$) dans les états *repos*, *action détenue* et *vendu* :
-
-$$
-R_0 = 0, \quad D_0 = -p_0, \quad V_0 = 0, \qquad
-\begin{cases}
-V_i = D_{i-1} + p_i \\
-D_i = \max(D_{i-1},\; R_{i-1} - p_i) \\
-R_i = \max(R_{i-1},\; V_{i-1})
-\end{cases}
-$$
-
-  </LeetCode>
   <LeetCode
     slug="coin-change"
     description="nombre minimal de pièces nécessaires pour former un montant donné."
@@ -117,16 +110,28 @@ $$
 
   </LeetCode>
   <LeetCode
-    slug="flower-planting-with-no-adjacent"
-    description="colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
-    indication="Appliquer une coloration gloutonne (cas facile de 4-COLOR) : chaque sommet ayant au plus 3 voisins, au moins une des 4 couleurs reste disponible."
-    solution={FlowerPlanting}
+    slug="count-good-numbers"
+    description="compter les chaînes de n chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo 10^9 + 7)."
+    indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire."
+    solution={CountGoodNumbers}
   />
   <LeetCode
     slug="keys-and-rooms"
     description="déterminer si toutes les salles sont accessibles depuis la salle 0."
     indication="Lancer un parcours en profondeur depuis le sommet 0 et vérifier que tous les sommets ont été visités."
     solution={KeysAndRooms}
+  />
+  <LeetCode
+    slug="koko-eating-bananas"
+    description="vitesse minimale pour manger tous les tas de bananes en au plus h heures."
+    indication="Effectuer une dichotomie sur la vitesse v : la condition « finir en au plus h heures » est monotone en v."
+    solution={KokoBananas}
+  />
+  <LeetCode
+    slug="kth-largest-element-in-an-array"
+    description="trouver le k-ième plus grand élément d'un tableau non trié."
+    indication="Appliquer la sélection rapide (partition en 3 zones autour d'un pivot, comme dans le tri rapide) pour ne descendre que d'un côté."
+    solution={KthLargest}
   />
   <LeetCode
     slug="longest-substring-without-repeating-characters"
@@ -177,16 +182,134 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
 
   </LeetCode>
   <LeetCode
-    slug="min-cost-to-connect-all-points"
-    description="coût minimal pour relier un ensemble de points du plan."
-    indication="Chercher un arbre couvrant de poids minimal par l'algorithme de Kruskal (tri des arêtes et structure Union-Find)."
-    solution={MinCost}
-  />
-  <LeetCode
     slug="number-of-islands"
     description="compter le nombre d'îles dans une grille binaire."
     indication="Compter les composantes connexes en lançant un parcours en profondeur depuis chaque case terre non visitée."
     solution={NumberOfIslands}
+  />
+  <LeetCode
+    slug="possible-bipartition"
+    description="déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
+    indication="Tester si le graphe est biparti par 2-coloration en parcours en profondeur sur chaque composante connexe."
+    solution={PossibleBipartition}
+  />
+  <LeetCode
+    slug="powx-n"
+    title="Pow(x, n)"
+    description="calculer x puissance n pour un entier relatif n."
+    indication="Utiliser l'exponentiation rapide en passant l'exposant en long long pour gérer n = INT_MIN sans débordement."
+    solution={PowXN}
+  />
+  <LeetCode
+    slug="search-in-rotated-sorted-array"
+    description="rechercher un élément dans un tableau trié ayant subi une rotation."
+    indication="Par dichotomie, déterminer laquelle des deux moitiés est triée pour savoir où poursuivre la recherche."
+    solution={SearchRotated}
+  />
+  <LeetCode
+    slug="shortest-path-in-binary-matrix"
+    description="longueur d'un plus court chemin en 8 directions dans une grille binaire."
+    indication="Lancer un parcours en largeur depuis le coin supérieur gauche en stockant la distance dans la grille."
+    solution={ShortestPathBinary}
+  />
+  <LeetCode
+    slug="sort-colors"
+    description="trier en place un tableau contenant uniquement 0, 1 et 2 en un seul passage."
+    indication="Appliquer l'algorithme du drapeau hollandais : maintenir trois zones [0..i-1] de 0, [i..j-1] de 1 et [r+1..n-1] de 2."
+    solution={SortColors}
+  />
+</ul>
+
+### Difficile
+
+<ul>
+  <LeetCode
+    slug="find-edges-in-shortest-paths"
+    description="identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
+    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis 0 et depuis n - 1, puis tester chaque arête dans les deux sens."
+    solution={FindEdges}
+  />
+  <LeetCode
+    slug="median-of-two-sorted-arrays"
+    description="trouver la médiane de deux tableaux triés en temps logarithmique."
+    indication="Faire une dichotomie sur le nombre d'éléments pris dans le plus petit tableau afin d'équilibrer les deux moitiés."
+    solution={MedianTwoArrays}
+  />
+  <LeetCode
+    slug="merge-k-sorted-lists"
+    description="fusionner k listes chaînées triées."
+    indication="Par diviser pour régner, couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux résultats."
+    solution={MergeKLists}
+  />
+  <LeetCode
+    slug="reverse-pairs"
+    description="compter les couples (i, j) tels que i < j et nums[i] > 2 * nums[j]."
+    indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner."
+    solution={ReversePairs}
+  />
+  <LeetCode
+    slug="shortest-cycle-in-a-graph"
+    description="longueur d'un plus court cycle dans un graphe non orienté."
+    indication="Lancer un parcours en largeur depuis chaque sommet ; une arête vers un sommet déjà atteint autre que le parent ferme un cycle."
+    solution={ShortestCycle}
+  />
+  <LeetCode
+    slug="shortest-palindrome"
+    description="plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
+    indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée."
+    solution={ShortestPalindrome}
+  />
+  <LeetCode
+    slug="split-array-largest-sum"
+    description="découper un tableau en k tranches contiguës en minimisant la plus grande somme."
+    indication="Effectuer une dichotomie sur la somme maximale autorisée et tester gloutonnement si k tranches suffisent."
+    solution={SplitArrayLargest}
+  />
+  <LeetCode
+    slug="trapping-rain-water"
+    description="quantité d'eau retenue par un relief en barres."
+    indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
+    solution={TrappingRainWater}
+  >
+
+On note $m_g(i) = \max_{0 \le k \le i} h_k$ et $m_d(i) = \max_{i \le k < n} h_k$ :
+
+$$
+m_g(i) = \max\bigl(m_g(i - 1),\; h_i\bigr), \qquad m_d(i) = \max\bigl(m_d(i + 1),\; h_i\bigr), \qquad \text{eau} = \sum_{i=0}^{n-1} \bigl(\min(m_g(i), m_d(i)) - h_i\bigr).
+$$
+
+  </LeetCode>
+</ul>
+
+## MPI — 1er semestre
+
+### Moyen
+
+<ul>
+  <LeetCode
+    slug="best-time-to-buy-and-sell-stock-with-cooldown"
+    description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
+    indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
+    solution={BestTimeCooldown}
+  >
+
+On note $R_i$, $D_i$ et $V_i$ les profits maximaux au jour $i$ (de prix $p_i$) dans les états *repos*, *action détenue* et *vendu* :
+
+$$
+R_0 = 0, \quad D_0 = -p_0, \quad V_0 = 0, \qquad
+\begin{cases}
+V_i = D_{i-1} + p_i \\
+D_i = \max(D_{i-1},\; R_{i-1} - p_i) \\
+R_i = \max(R_{i-1},\; V_{i-1})
+\end{cases}
+$$
+
+  </LeetCode>
+  <LeetCode
+    slug="flower-planting-with-no-adjacent"
+    description="colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
+    indication="Appliquer une coloration gloutonne (cas facile de 4-COLOR) : chaque sommet ayant au plus 3 voisins, au moins une des 4 couleurs reste disponible."
+    solution={FlowerPlanting}
   />
   <LeetCode
     slug="partition-equal-subset-sum"
@@ -202,27 +325,9 @@ d(0, s) = (s = 0), \qquad d(i, s) = d(i - 1, s) \lor \bigl(s \ge t_{i-1} \land d
 $$
 
   </LeetCode>
-  <LeetCode
-    slug="possible-bipartition"
-    description="déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
-    indication="Tester si le graphe est biparti par 2-coloration en parcours en profondeur sur chaque composante connexe."
-    solution={PossibleBipartition}
-  />
-  <LeetCode
-    slug="satisfiability-of-equality-equations"
-    description="décider si un système d'égalités et d'inégalités entre variables est satisfiable."
-    indication="Regrouper les variables égales avec une structure Union-Find, puis vérifier qu'aucune inégalité ne relie deux variables d'une même classe."
-    solution={SatisfiabilityEquations}
-  />
-  <LeetCode
-    slug="shortest-path-in-binary-matrix"
-    description="longueur d'un plus court chemin en 8 directions dans une grille binaire."
-    indication="Lancer un parcours en largeur depuis le coin supérieur gauche en stockant la distance dans la grille."
-    solution={ShortestPathBinary}
-  />
 </ul>
 
-## Difficile
+### Difficile
 
 <ul>
   <LeetCode
@@ -230,18 +335,6 @@ $$
     description="construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
     indication="Modéliser par un graphe de de Bruijn (sommets : mots de taille n - 1, arêtes : mots de taille n) et construire un cycle eulérien par l'algorithme de Hierholzer."
     solution={CrackingSafe}
-  />
-  <LeetCode
-    slug="find-edges-in-shortest-paths"
-    description="identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
-    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis 0 et depuis n - 1, puis tester chaque arête dans les deux sens."
-    solution={FindEdges}
-  />
-  <LeetCode
-    slug="merge-k-sorted-lists"
-    description="fusionner k listes chaînées triées."
-    indication="Par diviser pour régner, couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux résultats."
-    solution={MergeKLists}
   />
   <LeetCode
     slug="number-of-squareful-arrays"
@@ -275,35 +368,28 @@ avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \text
 
   </LeetCode>
   <LeetCode
-    slug="shortest-cycle-in-a-graph"
-    description="longueur d'un plus court cycle dans un graphe non orienté."
-    indication="Lancer un parcours en largeur depuis chaque sommet ; une arête vers un sommet déjà atteint autre que le parent ferme un cycle."
-    solution={ShortestCycle}
-  />
-  <LeetCode
-    slug="shortest-palindrome"
-    description="plus court palindrome obtenu en ajoutant des lettres au début d'un mot."
-    indication="Chercher le plus long préfixe palindrome par hachage déroulant (Rabin-Karp) en comparant son empreinte directe et inversée."
-    solution={ShortestPalindrome}
-  />
-  <LeetCode
-    slug="trapping-rain-water"
-    description="quantité d'eau retenue par un relief en barres."
-    indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
-    solution={TrappingRainWater}
-  >
-
-On note $m_g(i) = \max_{0 \le k \le i} h_k$ et $m_d(i) = \max_{i \le k < n} h_k$ :
-
-$$
-m_g(i) = \max\bigl(m_g(i - 1),\; h_i\bigr), \qquad m_d(i) = \max\bigl(m_d(i + 1),\; h_i\bigr), \qquad \text{eau} = \sum_{i=0}^{n-1} \bigl(\min(m_g(i), m_d(i)) - h_i\bigr).
-$$
-
-  </LeetCode>
-  <LeetCode
     slug="valid-number"
     description="déterminer si une chaîne représente un nombre décimal ou scientifique valide."
     indication="Construire un automate fini déterministe explicite (table de transitions selon la classe du caractère : signe, chiffre, point, exposant)."
     solution={ValidNumber}
+  />
+</ul>
+
+## MPI — 2e semestre
+
+### Moyen
+
+<ul>
+  <LeetCode
+    slug="min-cost-to-connect-all-points"
+    description="coût minimal pour relier un ensemble de points du plan."
+    indication="Chercher un arbre couvrant de poids minimal par l'algorithme de Kruskal (tri des arêtes et structure Union-Find)."
+    solution={MinCost}
+  />
+  <LeetCode
+    slug="satisfiability-of-equality-equations"
+    description="décider si un système d'égalités et d'inégalités entre variables est satisfiable."
+    indication="Regrouper les variables égales avec une structure Union-Find, puis vérifier qu'aucune inégalité ne relie deux variables d'une même classe."
+    solution={SatisfiabilityEquations}
   />
 </ul>
