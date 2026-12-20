@@ -95,11 +95,9 @@ export function generatePages(siteRoot = root, catalogue = JSON.parse(readFileSy
   function resolveTitles(items, tp = null) {
     for (const item of items) {
       if (item.children) resolveTitles(item.children, tp);
-      else if (!item.href) {
-        if (!item.docId) {
-          if (!titles.has(item.id)) throw new Error(`Document absent du catalogue Typst : ${item.id}`);
-          item.title ??= titles.get(item.id);
-        }
+      else if (!item.href && !item.docId) {
+        if (!titles.has(item.id)) throw new Error(`Document absent du catalogue Typst : ${item.id}`);
+        item.title ??= titles.get(item.id);
         if (tp) item.title = titreTp(item.title, ++tp.n);
       }
     }
