@@ -9,7 +9,7 @@
  * };
  */
 // Parcours infixe : décrémente *k à chaque nœud et stocke la k-ième valeur dans *res
-static void infixe(struct TreeNode *r, int *k, int *res) {
+void infixe(struct TreeNode *r, int *k, int *res) {
     if (r == NULL || *k == 0) return;
     infixe(r->left, k, res);
     if (--(*k) == 0) {

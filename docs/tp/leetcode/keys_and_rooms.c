@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 // Parcours en profondeur depuis la salle u
-static void visiter(int **rooms, int *roomsColSize, bool *vu, int u) {
+void visiter(int **rooms, int *roomsColSize, bool *vu, int u) {
     vu[u] = true;
     for (int i = 0; i < roomsColSize[u]; i++)
         if (!vu[rooms[u][i]]) visiter(rooms, roomsColSize, vu, rooms[u][i]);

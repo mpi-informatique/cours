@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-static void inserer(int *tas, int *n, int x) {
+void inserer(int *tas, int *n, int x) {
     int i = (*n)++;
     while (i > 0 && tas[(i - 1) / 2] > x) {
         tas[i] = tas[(i - 1) / 2];
@@ -9,7 +9,7 @@ static void inserer(int *tas, int *n, int x) {
     tas[i] = x;
 }
 
-static int retirer(int *tas, int *n) {
+int retirer(int *tas, int *n) {
     int min = tas[0], x = tas[--(*n)], i = 0;
     while (2 * i + 1 < *n) {
         int f = 2 * i + 1;
@@ -29,7 +29,7 @@ int furthestBuilding(int *heights, int heightsSize, int bricks, int ladders) {
         int diff = heights[i + 1] - heights[i];
         if (diff <= 0) continue;
         inserer(tas, &n, diff);
-        if (n > ladders) bricks -= retirer(tas, &n); // on paie la plus petite montée en briques
+        if (n > ladders) bricks -= retirer(tas, &n); // on utilise des briques pour la plus petite montée
         if (bricks < 0) {
             free(tas);
             return i;

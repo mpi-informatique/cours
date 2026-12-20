@@ -4,13 +4,13 @@ typedef struct {
     int u, v, poids;
 } arete;
 
-static int comparer(const void *a, const void *b) {
+int comparer(const void *a, const void *b) {
     const arete *e1 = a, *e2 = b;
     return e1->poids - e2->poids;
 }
 
 // Union-Find : représentant de x avec compression de chemin
-static int trouver(int *p, int x) {
+int trouver(int *p, int x) {
     if (p[x] != x) p[x] = trouver(p, p[x]);
     return p[x];
 }

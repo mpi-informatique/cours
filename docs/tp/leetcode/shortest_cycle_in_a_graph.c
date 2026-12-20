@@ -6,7 +6,7 @@ typedef struct voisin {
     struct voisin *suivant;
 } voisin;
 
-static void ajouter_voisin(voisin **adj, int u, int v) {
+void ajouter_voisin(voisin **adj, int u, int v) {
     voisin *m = malloc(sizeof(voisin));
     m->sommet = v;
     m->suivant = adj[u];

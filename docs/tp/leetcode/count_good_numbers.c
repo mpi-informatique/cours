@@ -1,5 +1,5 @@
 // Exponentiation rapide modulaire : renvoie a^e mod m
-static long long puissance(long long a, long long e, long long m) {
+long long puissance(long long a, long long e, long long m) {
     long long res = 1;
     while (e > 0) {
         if (e % 2 == 1) res = (res * a) % m;

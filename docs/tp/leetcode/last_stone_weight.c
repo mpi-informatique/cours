@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-static void inserer(int *tas, int *n, int x) {
+void inserer(int *tas, int *n, int x) {
     int i = (*n)++;
     while (i > 0 && tas[(i - 1) / 2] < x) {
         tas[i] = tas[(i - 1) / 2];
@@ -9,7 +9,7 @@ static void inserer(int *tas, int *n, int x) {
     tas[i] = x;
 }
 
-static int retirer(int *tas, int *n) {
+int retirer(int *tas, int *n) {
     int max = tas[0], x = tas[--(*n)], i = 0;
     while (2 * i + 1 < *n) {
         int f = 2 * i + 1;

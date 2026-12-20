@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
 // Vérifie si la vitesse v permet de tout manger en au plus h heures
-static bool possible(int *piles, int n, int h, int v) {
+bool possible(int *piles, int n, int h, int v) {
     long long heures = 0;
     for (int i = 0; i < n; i++) heures += (piles[i] + v - 1) / v; // ceil(piles[i] / v)
     return heures <= h;

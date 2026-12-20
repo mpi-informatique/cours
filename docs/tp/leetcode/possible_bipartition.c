@@ -6,7 +6,7 @@ typedef struct voisin {
     struct voisin *suivant;
 } voisin;
 
-static void ajouter_voisin(voisin **adj, int u, int v) {
+void ajouter_voisin(voisin **adj, int u, int v) {
     voisin *m = malloc(sizeof(voisin));
     m->sommet = v;
     m->suivant = adj[u];
@@ -14,7 +14,7 @@ static void ajouter_voisin(voisin **adj, int u, int v) {
 }
 
 // Colorie la composante de u avec 1 et -1 ; renvoie false en cas de conflit
-static bool colorier(voisin **adj, int *coul, int u, int c) {
+bool colorier(voisin **adj, int *coul, int u, int c) {
     coul[u] = c;
     for (voisin *v = adj[u]; v != NULL; v = v->suivant) {
         if (coul[v->sommet] == c) return false;

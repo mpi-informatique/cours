@@ -12,7 +12,7 @@ typedef struct {
     long long distance;
 } element; // élément du tas binaire min (file de priorité)
 
-static void ajouter_voisin(voisin **adj, int u, int v, int poids) {
+void ajouter_voisin(voisin **adj, int u, int v, int poids) {
     voisin *m = malloc(sizeof(voisin));
     m->sommet = v;
     m->poids = poids;
@@ -21,7 +21,7 @@ static void ajouter_voisin(voisin **adj, int u, int v, int poids) {
 }
 
 // Insère (sommet, distance) dans le tas min par percolation vers le haut
-static void inserer(element *tas, int *taille, int sommet, long long distance) {
+void inserer(element *tas, int *taille, int sommet, long long distance) {
     int i = *taille;
     (*taille)++;
     while (i > 0) {
@@ -35,7 +35,7 @@ static void inserer(element *tas, int *taille, int sommet, long long distance) {
 }
 
 // Extrait le minimum du tas min par percolation vers le bas
-static element retirer(element *tas, int *taille) {
+element retirer(element *tas, int *taille) {
     element minimum = tas[0];
     (*taille)--;
     element dernier = tas[*taille];
@@ -52,7 +52,7 @@ static element retirer(element *tas, int *taille) {
 }
 
 // Algorithme de Dijkstra depuis depart ; résultats dans dist[0..n-1]
-static void dijkstra(int n, int m, voisin **adj, int depart, long long *dist) {
+void dijkstra(int n, int m, voisin **adj, int depart, long long *dist) {
     long long infini = LLONG_MAX / 4; // évite tout débordement lors des additions
     for (int i = 0; i < n; i++) dist[i] = infini;
     dist[depart] = 0;

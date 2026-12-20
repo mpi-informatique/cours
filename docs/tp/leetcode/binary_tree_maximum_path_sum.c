@@ -10,7 +10,7 @@
  * };
  */
 // Renvoie le gain maximal d'une branche descendant depuis r, et met à jour *max
-static int gain(struct TreeNode *r, int *max) {
+int gain(struct TreeNode *r, int *max) {
     if (r == NULL) return 0;
     int g = gain(r->left, max);
     if (g < 0) g = 0; // on ignore une branche de somme négative

@@ -1,5 +1,5 @@
 // Parcours en profondeur : marque toute l'île contenant (i, j) en remplaçant '1' par '0'
-static void parcourir(char **grid, int n, int p, int i, int j) {
+void parcourir(char **grid, int n, int p, int i, int j) {
     if (i < 0 || i >= n || j < 0 || j >= p || grid[i][j] != '1') return;
     grid[i][j] = '0';
     parcourir(grid, n, p, i - 1, j);

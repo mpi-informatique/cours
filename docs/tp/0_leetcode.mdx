@@ -82,7 +82,7 @@ $$
   <LeetCode
     slug="diameter-of-binary-tree"
     description="Longueur du plus long chemin entre deux nœuds d'un arbre binaire."
-    indication="Calculer la hauteur de chaque sous-arbre par parcours récursif et mettre à jour le plus long chemin passant par chaque nœud."
+    indication="Trouver une formule de récurrence sur le diamètre, en calculant en même temps la hauteur (pour avoir une complexité linéaire)."
     solution={DiameterBinaryTree}
   >
 
@@ -114,7 +114,7 @@ $$
   <LeetCode
     slug="valid-parentheses"
     description="Vérifier qu'une chaîne de parenthèses, crochets et accolades est bien parenthésée."
-    indication="Utiliser une pile pour associer chaque symbole fermant au dernier symbole ouvrant encore ouvert (langage de Dyck)."
+    indication="Utiliser une pile pour associer chaque symbole fermant au dernier symbole ouvrant encore ouvert (langage de Dyck, comme avec un automate à pile)."
     solution={ValidParentheses}
   />
 </LeetCodeTable>
@@ -125,7 +125,7 @@ $$
   <LeetCode
     slug="coin-change"
     description="Nombre minimal de pièces nécessaires pour former un montant donné."
-    indication="Par programmation dynamique, calculer pour chaque montant de 0 à amount le nombre minimal de pièces nécessaires."
+    indication="Par programmation dynamique, calculer pour chaque montant de 0 à `amount` le nombre minimal de pièces nécessaires."
     solution={CoinChange}
   >
 
@@ -153,7 +153,7 @@ $$
   <LeetCode
     slug="furthest-building-you-can-reach"
     description="Indice du plus lointain immeuble atteignable avec un stock de briques et d'échelles."
-    indication="Conserver dans un tas binaire min les montées franchies à l'échelle ; dès qu'il y en a plus que d'échelles disponibles, payer la plus petite montée en briques."
+    indication="Parcourir les bâtiments en ordre en conservant les montées `height[i + 1] - height[i]` dans un tas binaire min `t`. Dès que `t` contient plus d'éléments que d'échelles disponibles, utiliser des briques pour la plus petite montée."
     solution={FurthestBuilding}
   />
   <LeetCode
@@ -183,7 +183,7 @@ $$
   <LeetCode
     slug="longest-substring-without-repeating-characters"
     description="Taille d'un plus long facteur sans caractère répété."
-    indication="Utiliser la technique des deux pointeurs : maintenir une fenêtre s[debut..fin] sans doublon grâce à la dernière position vue de chaque caractère."
+    indication="Utiliser la technique des deux pointeurs : maintenir une fenêtre `s[debut..fin]` sans doublon grâce à la dernière position vue de chaque caractère."
     solution={LongestSubstring}
   />
   <LeetCode
@@ -195,7 +195,7 @@ $$
   <LeetCode
     slug="lowest-common-ancestor-of-a-binary-tree"
     description="Plus proche ancêtre commun de deux nœuds dans un arbre binaire."
-    indication="Rechercher récursivement p et q dans les deux sous-arbres : si chacun en contient un, la racine courante est l'ancêtre commun."
+    indication="Rechercher récursivement `p` et `q` dans les deux sous-arbres : si chacun en contient un, la racine courante est l'ancêtre commun."
     solution={LowestCommonAncestor}
   />
   <LeetCode
@@ -250,7 +250,7 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
     slug="powx-n"
     title="Pow(x, n)"
     description="Calculer x puissance n pour un entier relatif n."
-    indication="Utiliser l'exponentiation rapide en passant l'exposant en long long pour gérer n = INT_MIN sans débordement."
+    indication="Utiliser l'exponentiation rapide en passant l'exposant en `long long` pour gérer `n = INT_MIN` sans débordement."
     solution={PowXN}
   >
 
@@ -279,13 +279,13 @@ $$
   <LeetCode
     slug="sort-colors"
     description="Trier en place un tableau contenant uniquement 0, 1 et 2 en un seul passage."
-    indication="Appliquer l'algorithme du drapeau hollandais : maintenir trois zones [0..i-1] de 0, [i..j-1] de 1 et [r+1..n-1] de 2."
+    indication="Appliquer l'algorithme du drapeau hollandais : maintenir trois zones `[0..i-1]` de 0, `[i..j-1]` de 1 et `[r+1..n-1]` de 2."
     solution={SortColors}
   />
   <LeetCode
     slug="validate-binary-search-tree"
     description="Vérifier qu'un arbre binaire est un arbre binaire de recherche."
-    indication="Parcourir l'arbre en transmettant l'intervalle ouvert ]min, max[ dans lequel doivent se trouver toutes les clés du sous-arbre courant."
+    indication="Parcourir l'arbre en transmettant l'intervalle ouvert `]min, max[` dans lequel doivent se trouver toutes les clés du sous-arbre courant."
     solution={ValidateBST}
   />
 </LeetCodeTable>
@@ -335,7 +335,7 @@ $$
   />
   <LeetCode
     slug="reverse-pairs"
-    description="Compter les couples (i, j) tels que i < j et nums[i] > 2 * nums[j]."
+    description="Compter les couples (i, j) tels que `i < j` et `nums[i] > 2 * nums[j]`."
     indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner."
     solution={ReversePairs}
   />
@@ -450,7 +450,7 @@ $$
   />
   <LeetCode
     slug="regular-expression-matching"
-    description="Tester si un mot est reconnu par une expression régulière avec les symboles . et *."
+    description="Tester si un mot est reconnu par une expression régulière avec les symboles `.` et `*`."
     indication="Utiliser la programmation dynamique sur les préfixes du mot et du motif (équivalent à simuler un automate non déterministe)."
     solution={RegexMatching}
   >

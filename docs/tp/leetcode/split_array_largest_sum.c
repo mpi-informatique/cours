@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
 // Vérifie si l'on peut découper en au plus k tranches de somme <= limite
-static bool possible(int *nums, int n, int k, int limite) {
+bool possible(int *nums, int n, int k, int limite) {
     int tranches = 1, somme = 0;
     for (int i = 0; i < n; i++) {
         if (somme + nums[i] > limite) {

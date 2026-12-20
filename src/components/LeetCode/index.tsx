@@ -7,11 +7,24 @@ import styles from "./styles.module.css";
 type LeetCodeProps = {
   slug: string;
   title?: string;
-  description?: string;
-  indication: string;
+  description?: React.ReactNode;
+  indication: React.ReactNode;
   solution: string;
   children?: React.ReactNode;
 };
+
+function renderInlineCode(content: React.ReactNode): React.ReactNode {
+  if (typeof content !== "string" || !content.includes("`")) return content;
+  return content
+    .split(/(`[^`]+`)/g)
+    .map((part, i) =>
+      part.startsWith("`") && part.endsWith("`") ? (
+        <code key={i}>{part.slice(1, -1)}</code>
+      ) : (
+        part
+      ),
+    );
+}
 
 export function LeetCodeTable({
   children,
@@ -65,7 +78,7 @@ export function LeetCode({
             {label}
           </a>
         </td>
-        <td className={styles.colDesc}>{description}</td>
+        <td className={styles.colDesc}>{renderInlineCode(description)}</td>
         <td className={styles.colActions}>
           <div className={styles.actions}>
             <button
@@ -94,7 +107,7 @@ export function LeetCode({
       {showIndication && (
         <tr className={styles.detailRow}>
           <td colSpan={3} className={styles.indicationCell}>
-            <strong>Indication :</strong> {indication}
+            {renderInlineCode(indication)}
           </td>
         </tr>
       )}

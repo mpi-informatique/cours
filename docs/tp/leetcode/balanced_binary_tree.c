@@ -11,7 +11,7 @@
  * };
  */
 // Renvoie la hauteur de r (-1 si vide), ou -2 si r n'est pas équilibré
-static int hauteur(struct TreeNode *r) {
+int hauteur(struct TreeNode *r) {
     if (r == NULL) return -1;
     int hg = hauteur(r->left);
     if (hg == -2) return -2;

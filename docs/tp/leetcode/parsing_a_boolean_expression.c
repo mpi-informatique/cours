@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
 // Analyse par descente récursive : évalue la sous-formule débutant à s[*i]
-static bool eval(char *s, int *i) {
+bool eval(char *s, int *i) {
     char op = s[(*i)++];
     if (op == 't') return true;
     if (op == 'f') return false;

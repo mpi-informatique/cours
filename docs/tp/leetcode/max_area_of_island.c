@@ -1,5 +1,5 @@
 // Parcours en profondeur : renvoie la taille de la composante connexe de (i, j)
-static int aire(int **grid, int n, int p, int i, int j) {
+int aire(int **grid, int n, int p, int i, int j) {
     if (i < 0 || i >= n || j < 0 || j >= p || grid[i][j] != 1) return 0;
     grid[i][j] = 0;
     return 1 + aire(grid, n, p, i - 1, j) + aire(grid, n, p, i + 1, j)

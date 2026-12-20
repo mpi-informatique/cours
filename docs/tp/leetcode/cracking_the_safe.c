@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 // Algorithme de Hierholzer : construit un cycle eulérien dans le graphe de de Bruijn
-static void dfs(int u, int k, int mod, bool *vu, char *res, int *pos) {
+void dfs(int u, int k, int mod, bool *vu, char *res, int *pos) {
     for (int c = 0; c < k; c++) {
         int arete = u * k + c; // mot de taille n associé à l'arête (u, (u*k+c) % mod)
         if (!vu[arete]) {

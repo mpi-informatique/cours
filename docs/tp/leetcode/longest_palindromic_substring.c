@@ -2,7 +2,7 @@
 #include <string.h>
 
 // Étend le palindrome centré sur s[i..j] et met à jour le meilleur trouvé
-static void etendre(char *s, int n, int i, int j, int *debut, int *taille) {
+void etendre(char *s, int n, int i, int j, int *debut, int *taille) {
     while (i >= 0 && j < n && s[i] == s[j]) {
         if (j - i + 1 > *taille) {
             *debut = i;

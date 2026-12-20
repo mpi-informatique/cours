@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
 // Union-Find : représentant de x avec compression de chemin
-static int trouver(int *p, int x) {
+int trouver(int *p, int x) {
     if (p[x] != x) p[x] = trouver(p, p[x]);
     return p[x];
 }

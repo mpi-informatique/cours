@@ -2,12 +2,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-static int comparer(const void *a, const void *b) {
+int comparer(const void *a, const void *b) {
     return *(const int *)a - *(const int *)b;
 }
 
 // Retour sur trace : compte les chemins hamiltoniens prolongeant le préfixe de taille k
-static int compter(int *a, int n, bool *vu, int k, int prec) {
+int compter(int *a, int n, bool *vu, int k, int prec) {
     if (k == n) return 1;
     int total = 0;
     for (int i = 0; i < n; i++) {

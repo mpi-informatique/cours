@@ -1,7 +1,7 @@
 #include <stdlib.h>
 
 // Tri fusion sur [g..d[ : renvoie le nombre de paires (i, j) avec i < j et a[i] > 2*a[j]
-static int trier(int *a, int *tmp, int g, int d) {
+int trier(int *a, int *tmp, int g, int d) {
     if (d - g <= 1) return 0;
     int m = (g + d) / 2;
     int nb = trier(a, tmp, g, m) + trier(a, tmp, m, d);
