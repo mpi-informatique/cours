@@ -1,4 +1,5 @@
-NIX_DEVELOP ?= nix develop --command
+NIX ?= $(or $(shell command -v nix 2>/dev/null),$(firstword $(wildcard /nix/var/nix/profiles/default/bin/nix $(HOME)/.nix-profile/bin/nix /run/current-system/sw/bin/nix)),nix)
+NIX_DEVELOP ?= $(NIX) develop --command
 NPM := $(NIX_DEVELOP) npm
 GIT_USER ?= fortierq
 
