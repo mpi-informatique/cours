@@ -22,8 +22,7 @@ char *longestPalindrome(char *s) {
     }
 
     char *resultat = malloc((taille + 1) * sizeof(char));
-    for (int k = 0; k < taille; k++)
-        resultat[k] = s[debut + k];
+    for (int k = 0; k < taille; k++) resultat[k] = s[debut + k];
     resultat[taille] = '\0';
     return resultat;
 }

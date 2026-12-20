@@ -13,8 +13,7 @@ static int comparer(const void *a, const void *b) {
 }
 
 static int trouver(int *parent, int x) {
-    if (parent[x] != x)
-        parent[x] = trouver(parent, parent[x]);
+    if (parent[x] != x) parent[x] = trouver(parent, parent[x]);
     return parent[x];
 }
 
@@ -34,8 +33,7 @@ int minCostConnectPoints(int **points, int pointsSize, int *pointsColSize) {
     qsort(aretes, m, sizeof(arete), comparer);
 
     int *parent = malloc(pointsSize * sizeof(int));
-    for (int i = 0; i < pointsSize; i++)
-        parent[i] = i;
+    for (int i = 0; i < pointsSize; i++) parent[i] = i;
 
     int cout = 0;
     int choisies = 0;

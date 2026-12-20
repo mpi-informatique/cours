@@ -9,23 +9,19 @@ static int max(int a, int b) {
 }
 
 int trap(int *height, int heightSize) {
-    if (heightSize == 0)
-        return 0;
+    if (heightSize == 0) return 0;
 
     int *max_gauche = malloc(heightSize * sizeof(int));
     int *max_droite = malloc(heightSize * sizeof(int));
 
     max_gauche[0] = height[0];
-    for (int i = 1; i < heightSize; i++)
-        max_gauche[i] = max(max_gauche[i - 1], height[i]);
+    for (int i = 1; i < heightSize; i++) max_gauche[i] = max(max_gauche[i - 1], height[i]);
 
     max_droite[heightSize - 1] = height[heightSize - 1];
-    for (int i = heightSize - 2; i >= 0; i--)
-        max_droite[i] = max(max_droite[i + 1], height[i]);
+    for (int i = heightSize - 2; i >= 0; i--) max_droite[i] = max(max_droite[i + 1], height[i]);
 
     int eau = 0;
-    for (int i = 0; i < heightSize; i++)
-        eau += min(max_gauche[i], max_droite[i]) - height[i];
+    for (int i = 0; i < heightSize; i++) eau += min(max_gauche[i], max_droite[i]) - height[i];
 
     free(max_gauche);
     free(max_droite);

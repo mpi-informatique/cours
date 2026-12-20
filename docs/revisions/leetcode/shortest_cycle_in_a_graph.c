@@ -15,8 +15,7 @@ static void ajouter_voisin(voisin **adj, int u, int v) {
 
 int findShortestCycle(int n, int **edges, int edgesSize, int *edgesColSize) {
     voisin **adj = malloc(n * sizeof(voisin *));
-    for (int i = 0; i < n; i++)
-        adj[i] = NULL;
+    for (int i = 0; i < n; i++) adj[i] = NULL;
     for (int i = 0; i < edgesSize; i++) {
         ajouter_voisin(adj, edges[i][0], edges[i][1]);
         ajouter_voisin(adj, edges[i][1], edges[i][0]);
@@ -32,8 +31,7 @@ int findShortestCycle(int n, int **edges, int edgesSize, int *edgesColSize) {
             distance[i] = -1;
             parent[i] = -1;
         }
-        int debut = 0;
-        int fin = 0;
+        int debut = 0, fin = 0;
         file[fin++] = s;
         distance[s] = 0;
 
@@ -47,8 +45,7 @@ int findShortestCycle(int n, int **edges, int edgesSize, int *edgesColSize) {
                     file[fin++] = v;
                 } else if (parent[u] != v) {
                     int longueur = distance[u] + distance[v] + 1;
-                    if (longueur < resultat)
-                        resultat = longueur;
+                    if (longueur < resultat) resultat = longueur;
                 }
             }
         }

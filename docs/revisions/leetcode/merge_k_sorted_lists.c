@@ -2,10 +2,8 @@
 
 /* La structure ListNode est fournie par LeetCode. */
 static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
-    if (a == NULL)
-        return b;
-    if (b == NULL)
-        return a;
+    if (a == NULL) return b;
+    if (b == NULL) return a;
     if (a->val <= b->val) {
         a->next = fusion(a->next, b);
         return a;
@@ -15,10 +13,8 @@ static struct ListNode *fusion(struct ListNode *a, struct ListNode *b) {
 }
 
 static struct ListNode *fusion_intervalle(struct ListNode **lists, int debut, int fin) {
-    if (debut == fin)
-        return NULL;
-    if (debut + 1 == fin)
-        return lists[debut];
+    if (debut == fin) return NULL;
+    if (debut + 1 == fin) return lists[debut];
     int milieu = (debut + fin) / 2;
     struct ListNode *gauche = fusion_intervalle(lists, debut, milieu);
     struct ListNode *droite = fusion_intervalle(lists, milieu, fin);

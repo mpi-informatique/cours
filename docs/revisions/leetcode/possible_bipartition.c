@@ -16,10 +16,8 @@ static void ajouter_voisin(voisin **adj, int u, int v) {
 static bool colorier(voisin **adj, int *couleur, int u, int c) {
     couleur[u] = c;
     for (voisin *v = adj[u]; v != NULL; v = v->suivant) {
-        if (couleur[v->sommet] == c)
-            return false;
-        if (couleur[v->sommet] == 0 && !colorier(adj, couleur, v->sommet, -c))
-            return false;
+        if (couleur[v->sommet] == c) return false;
+        if (couleur[v->sommet] == 0 && !colorier(adj, couleur, v->sommet, -c)) return false;
     }
     return true;
 }
@@ -32,17 +30,13 @@ bool possibleBipartition(int n, int **dislikes, int dislikesSize, int *dislikesC
         couleur[i] = 0;
     }
     for (int i = 0; i < dislikesSize; i++) {
-        int u = dislikes[i][0];
-        int v = dislikes[i][1];
-        ajouter_voisin(adj, u, v);
-        ajouter_voisin(adj, v, u);
+        ajouter_voisin(adj, dislikes[i][0], dislikes[i][1]);
+        ajouter_voisin(adj, dislikes[i][1], dislikes[i][0]);
     }
 
     bool possible = true;
-    for (int s = 1; s <= n && possible; s++) {
-        if (couleur[s] == 0 && !colorier(adj, couleur, s, 1))
-            possible = false;
-    }
+    for (int s = 1; s <= n && possible; s++)
+        if (couleur[s] == 0 && !colorier(adj, couleur, s, 1)) possible = false;
 
     for (int i = 1; i <= n; i++) {
         voisin *m = adj[i];
