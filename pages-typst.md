@@ -4,6 +4,7 @@
   - [DS 2 : Langages unaires](langages-unaires): cor
   - [DS 3 : Logique et machines de Turing](ds3): cor
 - TP
+  - [Exercices LeetCode](doc:tp/leetcode)
   - tp-automates: cor
   - tp-cyk: cor
   - tp-deduction-naturelle: cor
