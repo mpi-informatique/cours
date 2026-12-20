@@ -16,6 +16,7 @@ import CoinChange from "!!raw-loader!./leetcode/coin_change.c";
 import CountGoodNumbers from "!!raw-loader!./leetcode/count_good_numbers.c";
 import FlowerPlanting from "!!raw-loader!./leetcode/flower_planting_with_no_adjacent.c";
 import FurthestBuilding from "!!raw-loader!./leetcode/furthest_building_you_can_reach.c";
+import HIndex from "!!raw-loader!./leetcode/h_index.c";
 import KeysAndRooms from "!!raw-loader!./leetcode/keys_and_rooms.c";
 import KokoBananas from "!!raw-loader!./leetcode/koko_eating_bananas.c";
 import KthLargest from "!!raw-loader!./leetcode/kth_largest_element_in_an_array.c";
@@ -34,7 +35,6 @@ import PowXN from "!!raw-loader!./leetcode/powx_n.c";
 import SatisfiabilityEquations from "!!raw-loader!./leetcode/satisfiability_of_equality_equations.c";
 import SearchRotated from "!!raw-loader!./leetcode/search_in_rotated_sorted_array.c";
 import ShortestPathBinary from "!!raw-loader!./leetcode/shortest_path_in_binary_matrix.c";
-import SortColors from "!!raw-loader!./leetcode/sort_colors.c";
 import ValidateBST from "!!raw-loader!./leetcode/validate_binary_search_tree.c";
 import BinaryTreeMaxPath from "!!raw-loader!./leetcode/binary_tree_maximum_path_sum.c";
 import CrackingSafe from "!!raw-loader!./leetcode/cracking_the_safe.c";
@@ -100,10 +100,16 @@ $$
     solution={FindChampion}
   />
   <LeetCode
-    slug="last-stone-weight"
-    description="Détruire deux à deux les deux plus lourdes pierres jusqu'à en laisser au plus une."
-    indication="Utiliser un tas binaire max pour extraire à chaque étape les deux plus grands poids et réinsérer leur différence."
-    solution={LastStoneWeight}
+    slug="keys-and-rooms"
+    description="Déterminer si toutes les salles sont accessibles depuis la salle 0."
+    indication="Lancer un parcours en profondeur depuis le sommet 0 et vérifier que tous les sommets ont été visités."
+    solution={KeysAndRooms}
+  />
+  <LeetCode
+    slug="kth-smallest-element-in-a-bst"
+    description="Trouver la $k$-ième plus petite valeur d'un arbre binaire de recherche."
+    indication="Effectuer un parcours infixe (qui visite les clés dans l'ordre croissant) et s'arrêter au $k$-ième nœud."
+    solution={KthSmallestBST}
   />
   <LeetCode
     slug="merge-two-sorted-lists"
@@ -125,7 +131,7 @@ $$
   <LeetCode
     slug="coin-change"
     description="Nombre minimal de pièces nécessaires pour former un montant donné."
-    indication="Par programmation dynamique, calculer pour chaque montant de 0 à `amount` le nombre minimal de pièces nécessaires."
+    indication="Par programmation dynamique sur $d(s)$, le nombre minimal de pièces pour former la somme $s$ (pour $0 \le s \le$ `amount`)."
     solution={CoinChange}
   >
 
@@ -138,7 +144,7 @@ $$
   </LeetCode>
   <LeetCode
     slug="count-good-numbers"
-    description="Compter les chaînes de n chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo 10^9 + 7)."
+    description="Compter les chaînes de $n$ chiffres avec chiffres pairs aux indices pairs et premiers aux indices impairs (modulo $10^9 + 7$)."
     indication="Il y a 5 choix aux indices pairs et 4 aux indices impairs : calculer le produit par exponentiation rapide modulaire."
     solution={CountGoodNumbers}
   >
@@ -157,28 +163,59 @@ $$
     solution={FurthestBuilding}
   />
   <LeetCode
-    slug="keys-and-rooms"
-    description="Déterminer si toutes les salles sont accessibles depuis la salle 0."
-    indication="Lancer un parcours en profondeur depuis le sommet 0 et vérifier que tous les sommets ont été visités."
-    solution={KeysAndRooms}
-  />
+    slug="h-index"
+    title="H-Index"
+    description="Calculer l'indice $h$ d'un chercheur à partir du nombre de citations de ses $n$ articles."
+    indication="Pour une complexité en $\mathcal{O}(n)$, utiliser un tri par comptage : comme $h \le n$, on peut plafonner chaque nombre de citations à $n$, compter les effectifs dans un tableau de taille $n + 1$, puis cumuler en partant de $n$."
+    solution={HIndex}
+  >
+
+Comme $0 \le h \le n$, on pose $c_k = |\{i \mid \min(\text{citations}[i], n) = k\}|$ pour $k \in \{0, \dots, n\}$. L'indice $h$ est le plus grand entier $k \in \{0, \dots, n\}$ tel que :
+
+$$
+\sum_{j=k}^{n} c_j \ge k.
+$$
+
+  </LeetCode>
   <LeetCode
     slug="koko-eating-bananas"
-    description="Vitesse minimale pour manger tous les tas de bananes en au plus h heures."
-    indication="Effectuer une dichotomie sur la vitesse v : la condition « finir en au plus h heures » est monotone en v."
+    description="Vitesse minimale pour manger tous les tas de bananes en au plus $h$ heures."
+    indication="Dichotomie sur la vitesse $v$."
     solution={KokoBananas}
-  />
+  >
+
+À la vitesse $v \ge 1$, le nombre d'heures nécessaires pour manger tous les tas $p_0, \dots, p_{n-1}$ vaut :
+
+$$
+T(v) = \sum_{i=0}^{n-1} \left\lceil \frac{p_i}{v} \right\rceil = \sum_{i=0}^{n-1} \left\lfloor \frac{p_i + v - 1}{v} \right\rfloor.
+$$
+
+Comme $T(v)$ est décroissante en $v$, on cherche par dichotomie le plus petit entier $v \in [1, \max_i p_i]$ tel que $T(v) \le h$.
+
+  </LeetCode>
   <LeetCode
     slug="kth-largest-element-in-an-array"
-    description="Trouver le k-ième plus grand élément d'un tableau non trié."
+    description="Trouver le $k$-ième plus grand élément d'un tableau non trié."
     indication="Appliquer la sélection rapide (partition en 3 zones autour d'un pivot, comme dans le tri rapide) pour ne descendre que d'un côté."
     solution={KthLargest}
-  />
+  >
+
+On cherche l'élément d'indice $c = n - k$ dans le tableau trié. Après partition de $[g, d]$ autour d'un pivot $p$ en trois zones ($[g, i - 1]$ pour $< p$, $[i, r]$ pour $= p$ et $[r + 1, d]$ pour $> p$) :
+
+$$
+\operatorname{select}(g, d) = \begin{cases}
+\operatorname{select}(g, i - 1) & \text{si } c < i \\
+\operatorname{select}(r + 1, d) & \text{si } c > r \\
+p & \text{si } i \le c \le r.
+\end{cases}
+$$
+
+  </LeetCode>
   <LeetCode
-    slug="kth-smallest-element-in-a-bst"
-    description="Trouver la k-ième plus petite valeur d'un arbre binaire de recherche."
-    indication="Effectuer un parcours infixe (qui visite les clés dans l'ordre croissant) et s'arrêter au k-ième nœud."
-    solution={KthSmallestBST}
+    slug="last-stone-weight"
+    description="Détruire deux à deux les deux plus lourdes pierres jusqu'à en laisser au plus une."
+    indication="Utiliser un tas binaire max pour extraire à chaque étape les deux plus grands poids et réinsérer leur différence."
+    solution={LastStoneWeight}
   />
   <LeetCode
     slug="longest-substring-without-repeating-characters"
@@ -207,7 +244,7 @@ $$
   <LeetCode
     slug="maximum-subarray"
     description="Somme maximale d'un sous-tableau contigu."
-    indication="Par programmation dynamique, calculer pour chaque indice la somme maximale d'un sous-tableau se terminant à cet indice."
+    indication="Par programmation dynamique sur $c_i$, la somme maximale d'un sous-tableau se terminant à l'indice $i$."
     solution={MaximumSubarray}
   >
 
@@ -221,7 +258,7 @@ $$
   <LeetCode
     slug="minimum-path-sum"
     description="Chemin de coût minimal dans une grille."
-    indication="Par programmation dynamique, calculer de proche en proche le coût minimal pour atteindre chaque case depuis le coin supérieur gauche."
+    indication="Par programmation dynamique sur $d(i, j)$, le coût minimal d'un chemin de $(0, 0)$ à $(i, j)$."
     solution={MinPathSum}
   >
 
@@ -249,7 +286,7 @@ avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i
   <LeetCode
     slug="powx-n"
     title="Pow(x, n)"
-    description="Calculer x puissance n pour un entier relatif n."
+    description="Calculer $x^n$ pour un entier relatif $n$."
     indication="Utiliser l'exponentiation rapide en passant l'exposant en `long long` pour gérer `n = INT_MIN` sans débordement."
     solution={PowXN}
   >
@@ -275,12 +312,6 @@ $$
     description="Longueur d'un plus court chemin en 8 directions dans une grille binaire."
     indication="Lancer un parcours en largeur depuis le coin supérieur gauche en stockant la distance dans la grille."
     solution={ShortestPathBinary}
-  />
-  <LeetCode
-    slug="sort-colors"
-    description="Trier en place un tableau contenant uniquement 0, 1 et 2 en un seul passage."
-    indication="Appliquer l'algorithme du drapeau hollandais : maintenir trois zones `[0..i-1]` de 0, `[i..j-1]` de 1 et `[r+1..n-1]` de 2."
-    solution={SortColors}
   />
   <LeetCode
     slug="validate-binary-search-tree"
@@ -309,8 +340,8 @@ $$
   </LeetCode>
   <LeetCode
     slug="find-edges-in-shortest-paths"
-    description="Identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
-    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis 0 et depuis n - 1, puis tester chaque arête dans les deux sens."
+    description="Identifier les arêtes appartenant à au moins un plus court chemin de $0$ à $n - 1$."
+    indication="Lancer l'algorithme de Dijkstra (file de priorité par tas binaire) depuis $0$ et depuis $n - 1$, puis tester chaque arête dans les deux sens."
     solution={FindEdges}
   >
 
@@ -329,13 +360,13 @@ $$
   />
   <LeetCode
     slug="merge-k-sorted-lists"
-    description="Fusionner k listes chaînées triées."
+    description="Fusionner $k$ listes chaînées triées."
     indication="Par diviser pour régner, couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux résultats."
     solution={MergeKLists}
   />
   <LeetCode
     slug="reverse-pairs"
-    description="Compter les couples (i, j) tels que `i < j` et `nums[i] > 2 * nums[j]`."
+    description="Compter les couples $(i, j)$ tels que `i < j` et `nums[i] > 2 * nums[j]`."
     indication="Adapter le tri fusion (comme pour le comptage d'inversions) : compter les paires croisées entre les deux moitiés triées avant de les fusionner."
     solution={ReversePairs}
   />
@@ -361,8 +392,8 @@ $$
   </LeetCode>
   <LeetCode
     slug="split-array-largest-sum"
-    description="Découper un tableau en k tranches contiguës en minimisant la plus grande somme."
-    indication="Effectuer une dichotomie sur la somme maximale autorisée et tester gloutonnement si k tranches suffisent."
+    description="Découper un tableau en $k$ tranches contiguës en minimisant la plus grande somme."
+    indication="Effectuer une dichotomie sur la somme maximale autorisée et tester gloutonnement si $k$ tranches suffisent."
     solution={SplitArrayLargest}
   />
   <LeetCode
@@ -389,7 +420,7 @@ $$
   <LeetCode
     slug="best-time-to-buy-and-sell-stock-with-cooldown"
     description="Profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
-    indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
+    indication="Par programmation dynamique sur les profits maximaux $R_i$, $D_i$ et $V_i$ au jour $i$ dans les trois états : repos, action détenue et vendu."
     solution={BestTimeCooldown}
   >
 
@@ -414,7 +445,7 @@ $$
   <LeetCode
     slug="partition-equal-subset-sum"
     description="Déterminer si un tableau d'entiers peut être partagé en deux parties de même somme."
-    indication="Problème PARTITION (NP-complet) : décider par programmation dynamique pseudo-polynomiale si la moitié de la somme totale est atteignable."
+    indication="Problème PARTITION (NP-complet) : programmation dynamique sur un booléen $d(i, s)$ indiquant si la somme $s$ est atteignable avec les $i$ premiers éléments."
     solution={PartitionEqual}
   >
 
@@ -432,8 +463,8 @@ $$
 <LeetCodeTable folder="mpi1/difficile">
   <LeetCode
     slug="cracking-the-safe"
-    description="Construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
-    indication="Modéliser par un graphe de de Bruijn (sommets : mots de taille n - 1, arêtes : mots de taille n) et construire un cycle eulérien par l'algorithme de Hierholzer."
+    description="Construire un mot le plus court contenant tous les codes de taille $n$ sur un alphabet de taille $k$."
+    indication="Modéliser par un graphe de de Bruijn (sommets : mots de taille $n - 1$, arêtes : mots de taille $n$) et construire un cycle eulérien par l'algorithme de Hierholzer."
     solution={CrackingSafe}
   />
   <LeetCode
@@ -451,7 +482,7 @@ $$
   <LeetCode
     slug="regular-expression-matching"
     description="Tester si un mot est reconnu par une expression régulière avec les symboles `.` et `*`."
-    indication="Utiliser la programmation dynamique sur les préfixes du mot et du motif (équivalent à simuler un automate non déterministe)."
+    indication="Par programmation dynamique sur $d(i, j)$, le booléen indiquant si le préfixe `s[0..i-1]` est reconnu par `p[0..j-1]` (équivalent à simuler un automate non déterministe)."
     solution={RegexMatching}
   >
 

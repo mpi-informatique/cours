@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import CodeBlock from "@theme/CodeBlock";
 import clsx from "clsx";
+import katex from "katex";
 
 import styles from "./styles.module.css";
 
@@ -13,17 +14,28 @@ type LeetCodeProps = {
   children?: React.ReactNode;
 };
 
-function renderInlineCode(content: React.ReactNode): React.ReactNode {
-  if (typeof content !== "string" || !content.includes("`")) return content;
-  return content
-    .split(/(`[^`]+`)/g)
-    .map((part, i) =>
-      part.startsWith("`") && part.endsWith("`") ? (
-        <code key={i}>{part.slice(1, -1)}</code>
-      ) : (
-        part
-      ),
-    );
+function renderInline(content: React.ReactNode): React.ReactNode {
+  if (typeof content !== "string" || (!content.includes("`") && !content.includes("$"))) {
+    return content;
+  }
+  return content.split(/(`[^`]+`|\$[^$]+\$)/g).map((part, i) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={i}>{part.slice(1, -1)}</code>;
+    }
+    if (part.startsWith("$") && part.endsWith("$")) {
+      return (
+        <span
+          key={i}
+          dangerouslySetInnerHTML={{
+            __html: katex.renderToString(part.slice(1, -1), {
+              throwOnError: false,
+            }),
+          }}
+        />
+      );
+    }
+    return part;
+  });
 }
 
 export function LeetCodeTable({
@@ -78,7 +90,7 @@ export function LeetCode({
             {label}
           </a>
         </td>
-        <td className={styles.colDesc}>{renderInlineCode(description)}</td>
+        <td className={styles.colDesc}>{renderInline(description)}</td>
         <td className={styles.colActions}>
           <div className={styles.actions}>
             <button
@@ -107,7 +119,7 @@ export function LeetCode({
       {showIndication && (
         <tr className={styles.detailRow}>
           <td colSpan={3} className={styles.indicationCell}>
-            {renderInlineCode(indication)}
+            {renderInline(indication)}
           </td>
         </tr>
       )}

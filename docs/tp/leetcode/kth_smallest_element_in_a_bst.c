@@ -8,19 +8,15 @@
  *     struct TreeNode *right;
  * };
  */
-// Parcours infixe : décrémente *k à chaque nœud et stocke la k-ième valeur dans *res
-void infixe(struct TreeNode *r, int *k, int *res) {
-    if (r == NULL || *k == 0) return;
-    infixe(r->left, k, res);
-    if (--(*k) == 0) {
-        *res = r->val;
-        return;
-    }
-    infixe(r->right, k, res);
+// Parcours infixe : décrémente *k à chaque nœud et renvoie la k-ième valeur dès que *k atteint 0
+int infixe(struct TreeNode *r, int *k) {
+    if (r == NULL) return 0;
+    int g = infixe(r->left, k);
+    if (*k == 0) return g;
+    if (--(*k) == 0) return r->val; // décrémente *k puis teste si r est le k-ième nœud
+    return infixe(r->right, k);
 }
 
 int kthSmallest(struct TreeNode *root, int k) {
-    int res = 0;
-    infixe(root, &k, &res);
-    return res;
+    return infixe(root, &k);
 }
