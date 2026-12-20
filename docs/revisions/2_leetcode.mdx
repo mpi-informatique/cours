@@ -34,7 +34,7 @@ import ShortestPalindrome from "!!raw-loader!./leetcode/shortest_palindrome.c";
 import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
 import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 
-export function LeetCode({ slug, description, indication, solution }) {
+export function LeetCode({ slug, description, indication, solution, children }) {
   return (
     <li>
       <a href={`https://leetcode.com/problems/${slug}/`}>
@@ -50,6 +50,7 @@ export function LeetCode({ slug, description, indication, solution }) {
       </details>
       <details>
         <summary>Solution</summary>
+        {children}
         <CodeBlock language="c">{solution}</CodeBlock>
       </details>
     </li>
@@ -87,13 +88,34 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
     indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
     solution={BestTimeCooldown}
-  />
+  >
+
+On note $R_i$, $D_i$ et $V_i$ les profits maximaux au jour $i$ (de prix $p_i$) dans les états *repos*, *action détenue* et *vendu* :
+
+$$
+R_0 = 0, \quad D_0 = -p_0, \quad V_0 = 0, \qquad
+\begin{cases}
+V_i = D_{i-1} + p_i \\
+D_i = \max(D_{i-1},\; R_{i-1} - p_i) \\
+R_i = \max(R_{i-1},\; V_{i-1})
+\end{cases}
+$$
+
+  </LeetCode>
   <LeetCode
     slug="coin-change"
     description="nombre minimal de pièces nécessaires pour former un montant donné."
     indication="Par programmation dynamique, calculer pour chaque montant de 0 à amount le nombre minimal de pièces nécessaires."
     solution={CoinChange}
-  />
+  >
+
+On note $d(s)$ le nombre minimal de pièces (de valeurs $c \in C$) pour former la somme $s$ :
+
+$$
+d(0) = 0, \qquad d(s) = 1 + \min_{\substack{c \in C \\ c \le s}} d(s - c) \quad (s \ge 1).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="flower-planting-with-no-adjacent"
     description="colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
@@ -129,13 +151,31 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="somme maximale d'un sous-tableau contigu."
     indication="Par programmation dynamique, calculer pour chaque indice la somme maximale d'un sous-tableau se terminant à cet indice."
     solution={MaximumSubarray}
-  />
+  >
+
+On note $c_i$ la somme maximale d'un sous-tableau se terminant à l'indice $i$ :
+
+$$
+c_0 = t_0, \qquad c_i = \max(t_i,\; c_{i-1} + t_i) \quad (i \ge 1).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="minimum-path-sum"
     description="chemin de coût minimal dans une grille."
     indication="Par programmation dynamique, calculer de proche en proche le coût minimal pour atteindre chaque case depuis le coin supérieur gauche."
     solution={MinPathSum}
-  />
+  >
+
+On note $d(i, j)$ le coût minimal d'un chemin de $(0, 0)$ à $(i, j)$ dans la grille $g$ :
+
+$$
+d(0, 0) = g_{0,0}, \qquad d(i, j) = g_{i,j} + \min\bigl(d(i - 1, j),\; d(i, j - 1)\bigr) \quad (i, j \ge 1),
+$$
+
+avec $d(0, j) = g_{0,j} + d(0, j - 1)$ sur la première ligne et $d(i, 0) = g_{i,0} + d(i - 1, 0)$ sur la première colonne.
+
+  </LeetCode>
   <LeetCode
     slug="min-cost-to-connect-all-points"
     description="coût minimal pour relier un ensemble de points du plan."
@@ -153,7 +193,15 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="déterminer si un tableau d'entiers peut être partagé en deux parties de même somme."
     indication="Problème PARTITION (NP-complet) : décider par programmation dynamique pseudo-polynomiale si la moitié de la somme totale est atteignable."
     solution={PartitionEqual}
-  />
+  >
+
+On note $d(i, s)$ le booléen indiquant si la somme $s$ est atteignable avec les $i$ premiers éléments $t_0, \dots, t_{i-1}$ :
+
+$$
+d(0, s) = (s = 0), \qquad d(i, s) = d(i - 1, s) \lor \bigl(s \ge t_{i-1} \land d(i - 1, s - t_{i-1})\bigr).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="possible-bipartition"
     description="déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
@@ -212,7 +260,20 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="tester si un mot est reconnu par une expression régulière avec les symboles . et *."
     indication="Utiliser la programmation dynamique sur les préfixes du mot et du motif (équivalent à simuler un automate non déterministe)."
     solution={RegexMatching}
-  />
+  >
+
+On note $d(i, j)$ le booléen indiquant si le préfixe $s[0..i-1]$ est reconnu par $p[0..j-1]$, et $\operatorname{match}(a, b) \iff (b = \texttt{.} \lor a = b)$ :
+
+$$
+d(i, j) = \begin{cases}
+d(i, j - 2) \lor \bigl(\operatorname{match}(s_{i-1}, p_{j-2}) \land d(i - 1, j)\bigr) & \text{si } p_{j-1} = \texttt{*} \\
+\operatorname{match}(s_{i-1}, p_{j-1}) \land d(i - 1, j - 1) & \text{sinon}
+\end{cases}
+$$
+
+avec $d(0, 0) = \text{vrai}$ et $d(0, j) = d(0, j - 2)$ lorsque $p_{j-1} = \texttt{*}$.
+
+  </LeetCode>
   <LeetCode
     slug="shortest-cycle-in-a-graph"
     description="longueur d'un plus court cycle dans un graphe non orienté."
@@ -230,7 +291,15 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="quantité d'eau retenue par un relief en barres."
     indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
     solution={TrappingRainWater}
-  />
+  >
+
+On note $m_g(i) = \max_{0 \le k \le i} h_k$ et $m_d(i) = \max_{i \le k < n} h_k$ :
+
+$$
+m_g(i) = \max\bigl(m_g(i - 1),\; h_i\bigr), \qquad m_d(i) = \max\bigl(m_d(i + 1),\; h_i\bigr), \qquad \text{eau} = \sum_{i=0}^{n-1} \bigl(\min(m_g(i), m_d(i)) - h_i\bigr).
+$$
+
+  </LeetCode>
   <LeetCode
     slug="valid-number"
     description="déterminer si une chaîne représente un nombre décimal ou scientifique valide."
