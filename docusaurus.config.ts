@@ -173,11 +173,11 @@ const config: Config = {
           label: "Liens",
           position: "right",
         },
-        {
-          href: "https://mpi-informatique.github.io/exercices",
-          label: "Exercices",
-          position: "right",
-        },
+        // {
+        //   href: "https://mpi-informatique.github.io/exercices",
+        //   label: "Exercices",
+        //   position: "right",
+        // },
         {
           href: "https://mpi-lamartin.github.io",
           label: "Classe",
