@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 import CodeBlock from "@theme/CodeBlock";
 import clsx from "clsx";
 
 import styles from "./styles.module.css";
+
+const FolderContext = createContext("");
 
 type LeetCodeProps = {
   slug: string;
@@ -14,23 +16,27 @@ type LeetCodeProps = {
 };
 
 export function LeetCodeTable({
+  folder = "",
   children,
 }: {
+  folder?: string;
   children: React.ReactNode;
 }): JSX.Element {
   return (
-    <div className={styles.wrapper}>
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th className={styles.colProblem}>Problème</th>
-            <th className={styles.colDesc}>Description</th>
-            <th className={styles.colActions}></th>
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
+    <FolderContext.Provider value={folder}>
+      <div className={styles.wrapper}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th className={styles.colProblem}>Problème</th>
+              <th className={styles.colDesc}>Description</th>
+              <th className={styles.colActions}></th>
+            </tr>
+          </thead>
+          <tbody>{children}</tbody>
+        </table>
+      </div>
+    </FolderContext.Provider>
   );
 }
 
@@ -52,8 +58,10 @@ export function LeetCode({
       .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
       .join(" ");
 
+  const folder = useContext(FolderContext);
   const file = `${slug.replace(/-/g, "_")}.c`;
-  const skeletonUrl = `https://github.com/mpi-informatique/tp-environnement/blob/main/leetcode/${file}`;
+  const relPath = folder ? `${folder}/${file}` : file;
+  const skeletonUrl = `https://github.com/mpi-informatique/tp-environnement/blob/main/leetcode/${relPath}`;
 
   return (
     <>
@@ -75,7 +83,7 @@ export function LeetCode({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.btn}
-              title={`Ouvrir leetcode/${file} dans tp-environnement`}
+              title={`Ouvrir leetcode/${relPath} dans tp-environnement`}
             >
               Squelette
             </a>
