@@ -7,18 +7,32 @@ title: "Exercices LeetCode"
 import CodeBlock from "@theme/CodeBlock";
 import FindChampion from "!!raw-loader!./leetcode/find_champion_ii.c";
 import MergeTwoLists from "!!raw-loader!./leetcode/merge_two_sorted_lists.c";
+import ValidParentheses from "!!raw-loader!./leetcode/valid_parentheses.c";
+import BestTimeCooldown from "!!raw-loader!./leetcode/best_time_to_buy_and_sell_stock_with_cooldown.c";
+import CoinChange from "!!raw-loader!./leetcode/coin_change.c";
+import FlowerPlanting from "!!raw-loader!./leetcode/flower_planting_with_no_adjacent.c";
+import KeysAndRooms from "!!raw-loader!./leetcode/keys_and_rooms.c";
 import LongestSubstring from "!!raw-loader!./leetcode/longest_substring_without_repeating_characters.c";
 import LongestPalindrome from "!!raw-loader!./leetcode/longest_palindromic_substring.c";
+import MaxAreaIsland from "!!raw-loader!./leetcode/max_area_of_island.c";
 import MaximumSubarray from "!!raw-loader!./leetcode/maximum_subarray.c";
 import MinPathSum from "!!raw-loader!./leetcode/minimum_path_sum.c";
 import MinCost from "!!raw-loader!./leetcode/min_cost_to_connect_all_points.c";
 import NumberOfIslands from "!!raw-loader!./leetcode/number_of_islands.c";
+import PartitionEqual from "!!raw-loader!./leetcode/partition_equal_subset_sum.c";
 import PossibleBipartition from "!!raw-loader!./leetcode/possible_bipartition.c";
+import SatisfiabilityEquations from "!!raw-loader!./leetcode/satisfiability_of_equality_equations.c";
+import ShortestPathBinary from "!!raw-loader!./leetcode/shortest_path_in_binary_matrix.c";
+import CrackingSafe from "!!raw-loader!./leetcode/cracking_the_safe.c";
 import FindEdges from "!!raw-loader!./leetcode/find_edges_in_shortest_paths.c";
 import MergeKLists from "!!raw-loader!./leetcode/merge_k_sorted_lists.c";
+import SquarefulArrays from "!!raw-loader!./leetcode/number_of_squareful_arrays.c";
+import ParsingBoolExpr from "!!raw-loader!./leetcode/parsing_a_boolean_expression.c";
+import RegexMatching from "!!raw-loader!./leetcode/regular_expression_matching.c";
 import ShortestCycle from "!!raw-loader!./leetcode/shortest_cycle_in_a_graph.c";
 import ShortestPalindrome from "!!raw-loader!./leetcode/shortest_palindrome.c";
 import TrappingRainWater from "!!raw-loader!./leetcode/trapping_rain_water.c";
+import ValidNumber from "!!raw-loader!./leetcode/valid_number.c";
 
 export function LeetCode({ slug, description, indication, solution }) {
   return (
@@ -57,11 +71,41 @@ export function LeetCode({ slug, description, indication, solution }) {
     indication="Par récursivité, comparer les têtes des deux listes et fusionner le reste."
     solution={MergeTwoLists}
   />
+  <LeetCode
+    slug="valid-parentheses"
+    description="vérifier qu'une chaîne de parenthèses, crochets et accolades est bien parenthésée."
+    indication="Utiliser une pile pour associer chaque symbole fermant au dernier symbole ouvrant encore ouvert (langage de Dyck)."
+    solution={ValidParentheses}
+  />
 </ul>
 
 ## Moyen
 
 <ul>
+  <LeetCode
+    slug="best-time-to-buy-and-sell-stock-with-cooldown"
+    description="profit maximal en achetant et vendant une action avec un jour d'attente après chaque vente."
+    indication="Modéliser la situation par un automate à 3 états (repos, action détenue, délai après vente) et mettre à jour le profit maximal dans chaque état par programmation dynamique."
+    solution={BestTimeCooldown}
+  />
+  <LeetCode
+    slug="coin-change"
+    description="nombre minimal de pièces nécessaires pour former un montant donné."
+    indication="Par programmation dynamique, calculer pour chaque montant de 0 à amount le nombre minimal de pièces nécessaires."
+    solution={CoinChange}
+  />
+  <LeetCode
+    slug="flower-planting-with-no-adjacent"
+    description="colorier avec 4 couleurs les sommets d'un graphe de degré au plus 3 sans arête monochromatique."
+    indication="Appliquer une coloration gloutonne (cas facile de 4-COLOR) : chaque sommet ayant au plus 3 voisins, au moins une des 4 couleurs reste disponible."
+    solution={FlowerPlanting}
+  />
+  <LeetCode
+    slug="keys-and-rooms"
+    description="déterminer si toutes les salles sont accessibles depuis la salle 0."
+    indication="Lancer un parcours en profondeur depuis le sommet 0 et vérifier que tous les sommets ont été visités."
+    solution={KeysAndRooms}
+  />
   <LeetCode
     slug="longest-substring-without-repeating-characters"
     description="taille d'un plus long facteur sans caractère répété."
@@ -73,6 +117,12 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="trouver un plus long facteur palindrome d'une chaîne."
     indication="Étendre un palindrome depuis chaque centre possible (de taille impaire ou paire)."
     solution={LongestPalindrome}
+  />
+  <LeetCode
+    slug="max-area-of-island"
+    description="aire maximale d'une île dans une grille binaire."
+    indication="Calculer la taille de chaque composante connexe par parcours en profondeur."
+    solution={MaxAreaIsland}
   />
   <LeetCode
     slug="maximum-subarray"
@@ -99,16 +149,40 @@ export function LeetCode({ slug, description, indication, solution }) {
     solution={NumberOfIslands}
   />
   <LeetCode
+    slug="partition-equal-subset-sum"
+    description="déterminer si un tableau d'entiers peut être partagé en deux parties de même somme."
+    indication="Problème PARTITION (NP-complet) : décider par programmation dynamique pseudo-polynomiale si la moitié de la somme totale est atteignable."
+    solution={PartitionEqual}
+  />
+  <LeetCode
     slug="possible-bipartition"
     description="déterminer si un graphe non orienté peut être partitionné en deux groupes sans arête interne."
     indication="Tester si le graphe est biparti par 2-coloration en parcours en profondeur sur chaque composante connexe."
     solution={PossibleBipartition}
+  />
+  <LeetCode
+    slug="satisfiability-of-equality-equations"
+    description="décider si un système d'égalités et d'inégalités entre variables est satisfiable."
+    indication="Regrouper les variables égales avec une structure Union-Find, puis vérifier qu'aucune inégalité ne relie deux variables d'une même classe."
+    solution={SatisfiabilityEquations}
+  />
+  <LeetCode
+    slug="shortest-path-in-binary-matrix"
+    description="longueur d'un plus court chemin en 8 directions dans une grille binaire."
+    indication="Lancer un parcours en largeur depuis le coin supérieur gauche en stockant la distance dans la grille."
+    solution={ShortestPathBinary}
   />
 </ul>
 
 ## Difficile
 
 <ul>
+  <LeetCode
+    slug="cracking-the-safe"
+    description="construire un mot le plus court contenant tous les codes de taille n sur un alphabet de taille k."
+    indication="Modéliser par un graphe de de Bruijn (sommets : mots de taille n - 1, arêtes : mots de taille n) et construire un cycle eulérien par l'algorithme de Hierholzer."
+    solution={CrackingSafe}
+  />
   <LeetCode
     slug="find-edges-in-shortest-paths"
     description="identifier les arêtes appartenant à au moins un plus court chemin de 0 à n - 1."
@@ -120,6 +194,24 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="fusionner k listes chaînées triées."
     indication="Par diviser pour régner, couper le tableau de listes en deux moitiés, les fusionner récursivement, puis fusionner les deux résultats."
     solution={MergeKLists}
+  />
+  <LeetCode
+    slug="number-of-squareful-arrays"
+    description="compter les permutations d'un tableau dont chaque paire adjacente a pour somme un carré parfait."
+    indication="Compter les chemins hamiltoniens du graphe de compatibilité par retour sur trace, après tri pour éviter les permutations dupliquées."
+    solution={SquarefulArrays}
+  />
+  <LeetCode
+    slug="parsing-a-boolean-expression"
+    description="évaluer une formule booléenne en notation préfixée."
+    indication="Analyser la grammaire non-contextuelle par descente récursive en faisant avancer un indice dans la chaîne."
+    solution={ParsingBoolExpr}
+  />
+  <LeetCode
+    slug="regular-expression-matching"
+    description="tester si un mot est reconnu par une expression régulière avec les symboles . et *."
+    indication="Utiliser la programmation dynamique sur les préfixes du mot et du motif (équivalent à simuler un automate non déterministe)."
+    solution={RegexMatching}
   />
   <LeetCode
     slug="shortest-cycle-in-a-graph"
@@ -138,5 +230,11 @@ export function LeetCode({ slug, description, indication, solution }) {
     description="quantité d'eau retenue par un relief en barres."
     indication="Précalculer pour chaque position la hauteur maximale à gauche et celle à droite."
     solution={TrappingRainWater}
+  />
+  <LeetCode
+    slug="valid-number"
+    description="déterminer si une chaîne représente un nombre décimal ou scientifique valide."
+    indication="Construire un automate fini déterministe explicite (table de transitions selon la classe du caractère : signe, chiffre, point, exposant)."
+    solution={ValidNumber}
   />
 </ul>
