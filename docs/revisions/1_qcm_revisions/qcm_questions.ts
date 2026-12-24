@@ -223,7 +223,7 @@ export const questions = [
       "DCOUPLAGE $\\in$ P",
       "DCOUPLAGE $\\in$ NP",
       "DCOUPLAGE $\\in$ NP-difficile",
-      "DCOUPLAGE $\\in$ NP-complet",
+      "DCOUPLAGE $\\in$ NPC",
       '`DCOUPLAGE` peut être défini par :\n<div class="alert alert--secondary" role="note"><div class="alert__heading" style="margin-bottom:2px;"><h5 style="margin:0;">DCOUPLAGE</h5></div><div class="alert__content" style="margin-top:0;"><strong>Entrée :</strong> un graphe biparti $G$ et un entier $k$<br><strong>Sortie :</strong> est-ce que $G$ admet un couplage de cardinal inférieur à $k$ ?</div></div>',
       '`DCOUPLAGE` peut être défini par :\n<div class="alert alert--secondary" role="note"><div class="alert__heading" style="margin-bottom:2px;"><h5 style="margin:0;">DCOUPLAGE</h5></div><div class="alert__content" style="margin-top:0;"><strong>Entrée :</strong> un graphe biparti $G$ et un entier $k$<br><strong>Sortie :</strong> est-ce que $G$ admet un couplage de cardinal égal à $k$ ?</div></div>',
       '`DCOUPLAGE` peut être défini par :\n<div class="alert alert--secondary" role="note"><div class="alert__heading" style="margin-bottom:2px;"><h5 style="margin:0;">DCOUPLAGE</h5></div><div class="alert__content" style="margin-top:0;"><strong>Entrée :</strong> un graphe biparti $G$ et un entier $k$<br><strong>Sortie :</strong> est-ce que $G$ admet un couplage de cardinal supérieur à $k$ ?</div></div>',
