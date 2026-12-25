@@ -80,9 +80,10 @@
 .navbar__link.header-github-link {
   display: flex;
   align-items: center;
+  align-self: center;
   justify-content: center;
-  width: calc(var(--ifm-navbar-height) - 0.5rem);
-  height: var(--ifm-navbar-height);
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   line-height: 1;
 }
